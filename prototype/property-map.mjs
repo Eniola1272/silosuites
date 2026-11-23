@@ -25,10 +25,10 @@ export function initPropertyMap() {
       tiles.on('tileerror', () => { if (!loaded) status.textContent = 'Map tiles could not load. Please try again later.'; });
       const icon = L.divIcon({
         className: 'silo-map-icon', iconSize: [88, 88], iconAnchor: [44, 44],
-        html: '<span class="silo-map-marker"><span class="silo-map-ring"></span><span class="silo-map-core"><img src="assets/logo.png" alt="" width="64" height="64"></span></span>'
+        html: '<span class="silo-map-marker"><span class="silo-map-core"><img src="assets/logo.png" alt="" width="64" height="64"></span></span>'
       });
       L.marker([lat, lng], {icon, title: 'Silo Suites — La Verkin area reference', alt: 'La Verkin area reference; not the exact property location', keyboard: true})
-        .addTo(map).bindPopup('<strong>Silo Suites · La Verkin</strong><br>Town area reference only.<br>Property coordinates pending confirmation.');
+        .addTo(map).bindPopup('<strong>Silo Suites · La Verkin</strong><br>Town area reference only.<br>The exact location will be shared with you after booking.');
       new ResizeObserver(() => map.invalidateSize({pan: false})).observe(host);
       host.dataset.mapReady = 'true';
     } catch {

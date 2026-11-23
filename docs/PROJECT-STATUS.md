@@ -1,3 +1,13 @@
+Search partitions — 23 November 2026: the suite search now has distinctly outlined date/guest fields and a separate aligned action. Matching WordPress styles are Booking 0.3.11. Client artifact: `releases/silosuites-netlify-client-preview-2026-11-23-search-partitions.zip`. No staging update or operational change.
+
+Olive date popup — 23 November 2026: the check-in/check-out picker now uses client olive with white text. Distinct selected/range/disabled/focus styling and phone behavior are retained. Matching WordPress styling is Booking 0.3.10. Client preview: `releases/silosuites-netlify-client-preview-2026-11-23-olive-calendar.zip`. No staging update or booking logic change.
+
+Card action label — 22 November 2026: Our suites result links now remain View suite after date selection; sample totals/fee captions are removed from inside those actions. Published starting rates and booking/checkout totals remain. New Netlify archive: `releases/silosuites-netlify-client-preview-2026-11-22-card-actions.zip`. Plugin remains 0.3.9; staging is unchanged.
+
+Map and card refinements — 22 November 2026: exact-location-after-booking copy, a clean circular map logo and Book Now image labels are in the latest Netlify preview. Matching card/native-marker styles are packaged in Booking 0.3.9. No staging page, coordinates, source logo artwork or booking logic changed.
+
+White text on olive buttons — 22 November 2026: the latest HTML/Netlify preview and Booking 0.3.8 use white button text. Palette, card rates and booking behavior remain unchanged. Client archive: `releases/silosuites-netlify-client-preview-2026-11-22-white-text.zip`. No staging update performed.
+
 Client olive and published card rates — 19 November 2026: #81ad7b is the current booking accent. Our suites and recommendation cards show Rates from using the client homepage values. Booking 0.3.7 adds a client-editable marketing starting-rate field; Hostaway quote calculations are unchanged. Latest client bundle: `releases/silosuites-netlify-client-preview-2026-11-19-olive.zip`.
 
 White Our suites update — 19 November 2026: explicit pure-white page/search/card surfaces are included in `releases/silosuites-netlify-client-preview-2026-11-19.zip`, with the existing dated review snapshot. No plugin code or staging page changed.

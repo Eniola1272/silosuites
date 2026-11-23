@@ -36,3 +36,32 @@ body[data-page='stays'],body[data-page='stays'] #main,body[data-page='stays'] .p
 body[data-page='stays'] .search-date:hover{background-color:#fff}
 
 .card-starting-rate{font:500 16px/1.5 var(--sans);font-style:normal;color:var(--ink);margin:16px 0}.property-other-content .card-starting-rate{margin-top:-8px;margin-bottom:20px}.property-subnav a[aria-current]{border-color:var(--olive);color:var(--ink)}
+
+/* Client review, 22 November: white labels and inherited icons on olive controls. */
+.button-olive,.header-actions .button,.search-submit,.stay-booking .search-form .button,.mobile-booking .button,.filter-chips button[aria-pressed='true']{color:#fff}
+
+.property-other-photo{position:relative}.suite-image .image-label,.property-card-label{font:600 13px/1.4 var(--sans);text-transform:none;letter-spacing:0;background:#fff;color:var(--ink);padding:7px 11px;border-radius:4px}.property-card-label{position:absolute;left:14px;bottom:14px;z-index:1}
+
+/* Client review, 23 November: olive date picker with white text. */
+#date-dialog{background:var(--olive);color:#fff}
+#date-dialog .dialog-header,#date-dialog .calendar-footer{background:var(--olive);color:#fff}
+#date-dialog h2,#date-dialog h3,#date-dialog .eyebrow,#date-dialog .calendar-nav p,#date-dialog .weekdays span,#date-dialog #date-feedback{color:#fff}
+#date-dialog .date-summary,#date-dialog .calendar-footer{border-color:#ffffff66}
+#date-dialog .date-summary button{background:transparent;color:#fff}
+#date-dialog .date-summary button.active{background:#ffffff24;border-color:#fff}
+#date-dialog .close-button,#date-dialog .calendar-nav button{background:transparent;color:#fff;border-color:#ffffff99}
+#date-dialog .calendar-day{background:transparent;color:#fff}
+#date-dialog .calendar-day:disabled{color:#ffffff80;text-decoration:line-through}
+#date-dialog .calendar-day:not(:disabled):not(.selected):hover,#date-dialog .calendar-day.in-range{background:#ffffff33;box-shadow:none}
+#date-dialog .calendar-day.selected{background:#355330;color:#fff}
+#date-dialog .calendar-footer .button{background:#355330;color:#fff}
+#date-dialog :focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* Distinct date/guest/action partitions in the suite search. */
+.results-search .search-form{padding:12px;gap:12px;align-items:stretch}
+.results-search .search-date,.results-search .search-guests{border:1px solid #abb6a5;border-radius:5px;padding:16px 18px;min-height:84px;align-content:center}
+.results-search .search-date{padding-right:46px}
+.results-search .search-date::after{right:16px;bottom:17px}
+.results-search .search-submit{margin:0;border-radius:5px;min-height:84px;padding:16px;font-size:15px}
+@media(max-width:800px){.results-search .search-form{gap:10px;padding:10px}.results-search .search-date,.results-search .search-guests{min-height:88px;padding:14px 12px}.results-search .search-date{padding-right:34px}.results-search .search-date::after{right:10px;bottom:17px;width:18px;height:18px;background-size:18px}.results-search .search-submit{min-height:88px;padding:14px 12px}}
+@media(max-width:360px){.results-search .search-form{grid-template-columns:1fr}}

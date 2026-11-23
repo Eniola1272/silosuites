@@ -97,3 +97,13 @@ Booking 0.3.7 adds the separate `starting_rate` field to card data and a Propert
 `tests/card-rates.php` covers published defaults, exact-cent formatting, invalid inputs, nonce/capability gating, overrides, explicit blank-to-hide and group exclusion using synthetic state only. Public catalog/group and release checks remain required. The WordPress package is not claimed newly installed or tested on a fresh full WordPress site in this session.
 
 Current Netlify sharing archive: `releases/silosuites-netlify-client-preview-2026-11-19-olive.zip`; it retains the dated anonymous review snapshot and disabled sample checkout. Gallery/layout/marketing-page boundaries remain unchanged.
+
+## Map and Book Now labels — 22 November 2026
+
+The HTML map note now reads: “La Verkin area shown. The exact property location is not marked. The exact location will be shared with you after booking.” The map popup carries the same booking-location explanation instead of an internal coordinates-pending note. Town reference coordinates are unchanged. The logo source image is unchanged; circular overflow/image clipping removes square white corners and the extra pulse-ring element is removed. Our suites and recommendation cards say Book Now over their photographs; clicking retains the established suite-detail/booking path. No automatic reservation is implied or created.
+
+Booking 0.3.9 adds the corresponding photo label to plugin cards and rounds/clips the legacy native map-logo element. It does not overwrite native editorial map copy. The client artifact is `releases/silosuites-netlify-client-preview-2026-11-22-map-cards.zip`. Map and extracted-static-preview browser checks cover the note, circular clipping, logo preservation, map loading/popup/zoom, mobile overflow, offline fallback, card labels and prior booking-preview behavior. Staging is unchanged.
+
+## Olive check-in/check-out picker — 23 November 2026
+
+The date picker is an explicit exception to white popup backgrounds: #81ad7b with white headings, labels, calendar days, close/month controls and feedback. Selection endpoints and the apply action use dark green; in-range dates use a translucent white highlight; disabled days remain dimmed/crossed out, and focus remains visible. Other dialogs and page canvases stay white. Booking 0.3.10 includes matching live availability-popup styling, including readable native guest-option text. No availability, date, pricing or submission logic is changed. Current client build: `releases/silosuites-netlify-client-preview-2026-11-23-olive-calendar.zip`.

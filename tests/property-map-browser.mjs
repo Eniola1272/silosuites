@@ -13,7 +13,9 @@ try {
  await p.locator('[data-map-ready=true]').waitFor();
  await p.locator('.leaflet-tile-loaded').first().waitFor({timeout:20000});
  assert.equal(await p.locator('.silo-map-core img').getAttribute('src'),'assets/logo.png');
- assert.match(await p.locator('#map-area-note').innerText(),/not the exact property/);
+ assert.match(await p.locator('#map-area-note').innerText(),/exact property location is not marked/);
+ assert.match(await p.locator('#map-area-note').innerText(),/exact location will be shared with you after booking/);
+ assert.equal(await p.locator('.silo-map-ring').count(),0);assert.equal(await p.locator('.silo-map-core').evaluate(el=>getComputedStyle(el).overflow),'hidden');assert.equal(await p.locator('.silo-map-core img').evaluate(el=>getComputedStyle(el).borderRadius),'50%');
  assert.equal(await p.locator('.leaflet-control-attribution a[href="https://www.openstreetmap.org/copyright"]').count(),1);
  await p.locator('.leaflet-marker-icon').click();
  await p.locator('.leaflet-popup-content').waitFor({state:'visible'});
@@ -32,7 +34,7 @@ try {
  await offline.goto(`${base}/suite.html?id=silo-2`,{waitUntil:'networkidle'});
  await offline.locator('[data-property-map]').scrollIntoViewIfNeeded();
  await offline.locator('[data-map-status]').filter({hasText:'Map tiles could not load'}).waitFor();
- assert.equal(await offline.getByRole('link',{name:'Open the area map'}).isVisible(),true);
+ assert.equal(await offline.getByRole('link',{name:/Open (?:the area )?map/}).count(),0);assert.match(await offline.locator('#map-area-note').innerText(),/shared with you after booking/);
  await offline.close();
  console.log('PASS: lazy Leaflet loading, real OSM tiles, supplied logo marker/popup, zoom, attribution, responsive resize, and tile-failure fallback.');
 } finally {await browser.close();}

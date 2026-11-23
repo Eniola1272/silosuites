@@ -2,7 +2,7 @@
 Contributors: homlay
 Requires at least: 6.8
 Requires PHP: 7.4
-Stable tag: 0.3.7
+Stable tag: 0.3.11
 License: GPLv2 or later
 
 Server-side Hostaway live availability search, property mapping and quote calculation.
@@ -20,6 +20,18 @@ This plugin is independent of Silo Suites Design Importer. It adds live booking 
 Deactivate to stop using these diagnostics. No scheduled jobs are registered. A future data-removal workflow must explicitly address server token caches and retained mapping/snapshots; deactivation preserves settings.
 
 == Changelog ==
+= 0.3.11 =
+Give date, guest and submit controls separate outlined areas with consistent spacing and alignment. Preserve the two-column phone layout and stack fields on very narrow screens. No search or booking logic changed.
+
+= 0.3.10 =
+Theme the date/availability popup in client olive with white text, preserving distinct selected, range, disabled and focus states. Other dialogs remain white. No date, quote or booking logic changed.
+
+= 0.3.9 =
+Show Book Now on property card images. Clip existing native template map-logo corners to match the circular marker design. No pricing or booking behavior changed.
+
+= 0.3.8 =
+Use white text on olive booking buttons, matching the client review preference. No booking or pricing logic changed.
+
 = 0.3.7 =
 Match the client olive #81ad7b. Add published Rates from copy to property cards, with defaults from the client homepage and an editable Suite content field. Keep marketing starting rates separate from Hostaway date-specific quotes, fees and tax.
 

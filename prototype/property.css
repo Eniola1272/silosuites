@@ -126,8 +126,8 @@ html.property-page { scroll-padding-top:0; }
 .silo-map-icon { border:0;background:none; }
 .silo-map-marker { position:relative;display:block;width:88px;height:88px; }
 .silo-map-ring { position:absolute;inset:0;border-radius:50%;background:#7e8e763d;border:1px solid #7e8e7670;animation:silo-map-pulse 2.35s ease-out infinite; }
-.silo-map-core { position:absolute;inset:8px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;border:1px solid var(--tan);box-shadow:0 8px 24px #181a162e; }
-.silo-map-core img { width:64px;height:64px;object-fit:contain; }
+.silo-map-core { position:absolute;inset:8px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;border:1px solid var(--tan);box-shadow:0 8px 24px #181a162e;overflow:hidden; }
+.silo-map-core img { display:block;width:100%;height:100%;padding:7px;box-sizing:border-box;border-radius:50%;object-fit:contain;background:#fff; }
 .map-fallback { height:100%;display:grid;place-items:center;padding:30px;text-align:center;font-size:14px;color:var(--muted); }
 .stay-section .map-status { font-size:12px;margin-top:8px; }
 .map-status:empty { display:none; }

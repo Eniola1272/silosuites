@@ -3,6 +3,10 @@
 ## Current client direction — 16 November 2026
 
 - Preserve the original live Homepage, Hot Springs and Local Guide designs and client wording. Work on their performance and a minimal availability-search insertion, not a marketing-page redesign.
+- Suite search fields have distinct complete borders and spacing: check-in, check-out, guests and submit. Keep the phone grid clearly separated and stack on very narrow screens (23 November).
+- Exception to white popup backgrounds: the date/availability picker uses #81ad7b with white text, with distinguishable selected/range/disabled states (client review, 23 November). Other dialogs stay white.
+- Olive buttons and selected olive filters use white text and inherited white icons (client review, 22 November).
+- Property-card action links remain "View suite" after date selection; do not replace their label with a calculated total. Keep Rates from separately and retain quote totals in booking/checkout summaries.
 - Client olive is #81ad7b (19 November), superseding the brand-board olive for current booking designs. Property cards use the client’s published "Rates from" copy; starting rates are editable marketing content and never override a Hostaway quote.
 - Our suites/search canvas, cards and search fields must also stay pure white (client reconfirmed 19 November); retain olive action/selected-filter accents.
 - Background preference confirmed 18 November: white for the custom booking pages, panels and popups; olive remains an accent. Preserve the original marketing pages.

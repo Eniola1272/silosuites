@@ -1,6 +1,6 @@
-# Netlify client design preview — 19 November 2026
+# Netlify client design preview — 23 November 2026
 
-Deliver `releases/silosuites-netlify-client-preview-2026-11-19-olive.zip`. This package contains the current booking/search/property/checkout design only. The original marketing homepage, Hot Springs and Local Guide are linked on the unchanged live website.
+Deliver `releases/silosuites-netlify-client-preview-2026-11-23-search-partitions.zip`. This package contains the current booking/search/property/checkout design only. The original marketing homepage, Hot Springs and Local Guide are linked on the unchanged live website.
 
 ## Upload
 
@@ -40,3 +40,13 @@ No plugin code changed for this build; Booking remains 0.3.6. No original live o
 19 November update: Our suites now explicitly paints the full page canvas, search fields, listing cards, image placeholders, empty-results area, header and footer pure white, including the Netlify root page. Olive buttons and selected filters remain. The review snapshot is still dated 18 November. This is a standalone preview/CSS build; no plugin update or staging change.
 
 19 November olive/card-rate update: the current bundle uses #81ad7b and Rates from values from the preferred live homepage, corroborated by the original export. This preserves upright Playfair Display/Figtree styling and white backgrounds. Published starting rates are separate from date-specific totals. The corresponding WordPress changes are Booking 0.3.7; no staging update is performed.
+
+22 November update: olive action buttons and selected olive filters now use white labels/icons in the preview; Booking 0.3.8 matches the olive related-property button style. The olive remains #81ad7b and page backgrounds stay white. No operational code or staging page changed.
+
+22 November map/card update: the area note and marker popup explain that the exact location is shared after booking. The original logo is clipped into one clean circular marker with no extra pulse ring; no image artwork or coordinates changed. Suite/recommendation image labels say Book Now and retain their existing property-detail destinations. Booking 0.3.9 supplies matching card labels and legacy native-map corner clipping; map editorial copy remains part of the HTML/native-content conversion.
+
+22 November card action update: date-selected result cards retain View suite instead of replacing the link label with a sample total and fee/tax caption. Rates from copy, date/guest carry, availability filtering and booking/checkout quote summaries are preserved. The production plugin already keeps View suite separate from its card quote; no plugin code/version change is required (remains 0.3.9).
+
+23 November update: the date picker uses #81ad7b with white headings, date labels, days and controls. Dark-green selection endpoints/action and a translucent range distinguish active dates; unavailable days remain crossed out and dimmed. Other dialogs/page backgrounds stay white. Booking 0.3.10 includes matching availability-popup styles; behavior and staging remain unchanged.
+
+23 November search partitions: check-in, check-out and guest controls now each have a complete outlined box, with even gaps and a separately aligned olive submit button. Desktop stays four columns; phones use a clear two-by-two grid and very narrow screens stack. Matching widget styles are Booking 0.3.11. Search logic, the olive calendar and white page backgrounds are unchanged.
