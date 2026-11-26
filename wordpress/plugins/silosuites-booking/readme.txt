@@ -2,7 +2,7 @@
 Contributors: homlay
 Requires at least: 6.8
 Requires PHP: 7.4
-Stable tag: 0.3.11
+Stable tag: 0.3.13
 License: GPLv2 or later
 
 Server-side Hostaway live availability search, property mapping and quote calculation.
@@ -20,6 +20,12 @@ This plugin is independent of Silo Suites Design Importer. It adds live booking 
 Deactivate to stop using these diagnostics. No scheduled jobs are registered. A future data-removal workflow must explicitly address server token caches and retained mapping/snapshots; deactivation preserves settings.
 
 == Changelog ==
+= 0.3.13 =
+Use a magnifying glass on Find a stay. Show three other-property cards across on desktop, two columns on tablets and one on phones. Retain Book Direct labels and exclude the current property.
+
+= 0.3.12 =
+Rename the property photo label to Book Direct. Destinations and booking behavior are unchanged.
+
 = 0.3.11 =
 Give date, guest and submit controls separate outlined areas with consistent spacing and alignment. Preserve the two-column phone layout and stack fields on very narrow screens. No search or booking logic changed.
 

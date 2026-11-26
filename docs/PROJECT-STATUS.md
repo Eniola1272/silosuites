@@ -1,3 +1,7 @@
+Search icon and three-card recommendations — 23 November 2026: Find a stay uses a magnifying glass, Book Direct image labels are retained, and Explore other properties has three desktop cards with tablet/phone adaptations. Matching build: Booking 0.3.13. Latest client ZIP: `releases/silosuites-netlify-client-preview-2026-11-23-search-icon-three-cards.zip`. No staging change.
+
+Book Direct labels — 23 November 2026: property photo badges now say Book Direct in the preview and Booking 0.3.12. Client artifact: `releases/silosuites-netlify-client-preview-2026-11-23-book-direct.zip`. No navigation, pricing, booking logic or staging change.
+
 Search partitions — 23 November 2026: the suite search now has distinctly outlined date/guest fields and a separate aligned action. Matching WordPress styles are Booking 0.3.11. Client artifact: `releases/silosuites-netlify-client-preview-2026-11-23-search-partitions.zip`. No staging update or operational change.
 
 Olive date popup — 23 November 2026: the check-in/check-out picker now uses client olive with white text. Distinct selected/range/disabled/focus styling and phone behavior are retained. Matching WordPress styling is Booking 0.3.10. Client preview: `releases/silosuites-netlify-client-preview-2026-11-23-olive-calendar.zip`. No staging update or booking logic change.

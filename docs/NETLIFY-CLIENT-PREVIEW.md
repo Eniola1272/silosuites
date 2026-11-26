@@ -1,6 +1,6 @@
 # Netlify client design preview — 23 November 2026
 
-Deliver `releases/silosuites-netlify-client-preview-2026-11-23-search-partitions.zip`. This package contains the current booking/search/property/checkout design only. The original marketing homepage, Hot Springs and Local Guide are linked on the unchanged live website.
+Deliver `releases/silosuites-netlify-client-preview-2026-11-23-search-icon-three-cards.zip`. This package contains the current booking/search/property/checkout design only. The original marketing homepage, Hot Springs and Local Guide are linked on the unchanged live website.
 
 ## Upload
 
@@ -50,3 +50,9 @@ No plugin code changed for this build; Booking remains 0.3.6. No original live o
 23 November update: the date picker uses #81ad7b with white headings, date labels, days and controls. Dark-green selection endpoints/action and a translucent range distinguish active dates; unavailable days remain crossed out and dimmed. Other dialogs/page backgrounds stay white. Booking 0.3.10 includes matching availability-popup styles; behavior and staging remain unchanged.
 
 23 November search partitions: check-in, check-out and guest controls now each have a complete outlined box, with even gaps and a separately aligned olive submit button. Desktop stays four columns; phones use a clear two-by-two grid and very narrow screens stack. Matching widget styles are Booking 0.3.11. Search logic, the olive calendar and white page backgrounds are unchanged.
+
+23 November label update: collection and other-property photo badges now say Book Direct. The existing property-detail destinations and View suite actions remain unchanged. Matching WordPress build: Booking 0.3.12.
+
+23 November combined update: Book Direct photo labels are retained; Find a stay uses a white magnifying-glass icon. Explore other properties shows three alternatives in a desktop row, two columns on tablets and one on phones, excluding the current suite. Matching plugin: Booking 0.3.13. No booking logic or staging update.
+
+Verification: the extracted client ZIP passed the static preview browser checks for all five properties, snapshot reviews, galleries and popups, mobile navigation, and disabled sample checkout. Focused preview and plugin-widget checks confirmed the search icon, Book Direct labels, current-property exclusion, three/two/one columns at 1440/768/390 px, and no horizontal overflow. Desktop recommendation cards and the phone search button were visually inspected. Plugin packaging, PHP/JavaScript syntax and whitespace checks passed. No staging upload or live booking operation was performed.

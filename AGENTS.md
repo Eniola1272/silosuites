@@ -6,13 +6,15 @@
 - Suite search fields have distinct complete borders and spacing: check-in, check-out, guests and submit. Keep the phone grid clearly separated and stack on very narrow screens (23 November).
 - Exception to white popup backgrounds: the date/availability picker uses #81ad7b with white text, with distinguishable selected/range/disabled states (client review, 23 November). Other dialogs stay white.
 - Olive buttons and selected olive filters use white text and inherited white icons (client review, 22 November).
+- Find a stay uses a magnifying-glass icon, not an arrow. Other-property cards use three desktop columns, two tablet columns and one phone column (23 November).
+- Property-card photo badges say "Book Direct" (23 November), replacing "Book Now" on the collection and recommendation cards.
 - Property-card action links remain "View suite" after date selection; do not replace their label with a calculated total. Keep Rates from separately and retain quote totals in booking/checkout summaries.
 - Client olive is #81ad7b (19 November), superseding the brand-board olive for current booking designs. Property cards use the client’s published "Rates from" copy; starting rates are editable marketing content and never override a Hostaway quote.
 - Our suites/search canvas, cards and search fields must also stay pure white (client reconfirmed 19 November); retain olive action/selected-filter accents.
 - Background preference confirmed 18 November: white for the custom booking pages, panels and popups; olive remains an accent. Preserve the original marketing pages.
 - Custom design is limited to search/results, individual property booking pages and checkout. Review HTML first; use the supplied DI Home Rentals image for layout reference only. Never copy its property facts, host biography, badges or reviews.
 - Use existing client copy, original photography and the client's palette. Use US spelling (favorite). Do not introduce "distinctive" or new promotional descriptions. Keep headings upright and fonts consistent. Original export typography includes Playfair Display and Figtree.
-- Property-page layout: five property-specific gallery images (one large, four small), rating beside the title above the gallery, and exactly two other-property recommendations with a "View all properties" link. Reference images supply layout only.
+- Property-page layout: five property-specific gallery images (one large, four small), rating beside the title above the gallery, and three other-property recommendations in a desktop row with a "View all properties" link. Reference images supply layout only.
 - All Four Silos is no longer offered. It must never appear as a rental card, available result, calendar/quote/checkout property or widget property selector, even if old mapping/group-verification options exist. As of 18 November, remove the four-silo inquiry message too; do not advertise group reservations.
 - The earlier redesigned homepage and importer homepage deliveries through 0.2.6 are historical concepts. Do not deploy them over the original marketing pages. Use tools/build_booking_review.py for the current client preview; it packages booking pages and links marketing navigation to the unchanged live site.
 - See docs/CLIENT-REVISION-2026-11-16.md for scope, content provenance and evidence.
