@@ -1,6 +1,6 @@
 # Netlify client design preview — 23 November 2026
 
-Deliver `releases/silosuites-netlify-client-preview-2026-11-23-search-icon-three-cards.zip`. This package contains the current booking/search/property/checkout design only. The original marketing homepage, Hot Springs and Local Guide are linked on the unchanged live website.
+Deliver `releases/silosuites-netlify-client-preview-2026-11-26-property-refinements.zip`. This package contains the current booking/search/property/checkout design only. The original marketing homepage, Hot Springs and Local Guide are linked on the unchanged live website.
 
 ## Upload
 
@@ -56,3 +56,7 @@ No plugin code changed for this build; Booking remains 0.3.6. No original live o
 23 November combined update: Book Direct photo labels are retained; Find a stay uses a white magnifying-glass icon. Explore other properties shows three alternatives in a desktop row, two columns on tablets and one on phones, excluding the current suite. Matching plugin: Booking 0.3.13. No booking logic or staging update.
 
 Verification: the extracted client ZIP passed the static preview browser checks for all five properties, snapshot reviews, galleries and popups, mobile navigation, and disabled sample checkout. Focused preview and plugin-widget checks confirmed the search icon, Book Direct labels, current-property exclusion, three/two/one columns at 1440/768/390 px, and no horizontal overflow. Desktop recommendation cards and the phone search button were visually inspected. Plugin packaging, PHP/JavaScript syntax and whitespace checks passed. No staging upload or live booking operation was performed.
+
+26 November property refinements: the latest archive uses ten icon amenities, fuller sleeping cards and the client's original photos/copy in the Silo 2 example. All five property pages share a framed booking form, sticky desktop panel, and phone booking drawer; the form is reused so its selected dates/guests survive closing, reopening and resizing. The phone photo viewer fills the screen and includes thumbnails, circular arrows, keyboard and swipe controls. White backgrounds, #81ad7b actions, five-photo page galleries, three related cards and original marketing navigation remain. Booking 0.3.13 and Elementor templates are unchanged; these are HTML review changes only.
+
+Validation: the extracted archive passed `tests/netlify-client-preview.mjs`. `tests/property-refinements-browser.mjs` checks the ten displayed and fourteen full-dialog amenities, sleeping cards, sticky desktop panel, date-label/icon spacing, 390/320px drawer state/focus and review flow, photo thumbnails/arrows/swipe, responsive form restoration and overflow. Desktop section and phone drawer/gallery screenshots were visually inspected. No actual phone hardware test, WordPress import, staging update or live booking/payment operation is claimed.

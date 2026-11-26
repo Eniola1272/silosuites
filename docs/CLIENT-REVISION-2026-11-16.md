@@ -1,5 +1,14 @@
 Update, 18 November: the four-silo contact invitation described below is superseded. Remove it from booking/search/property UI; group booking remains disabled. White backgrounds and per-property guest reviews are the current direction.
 
+26 November design review: client screenshots compare the current Silo 2 sections and mobile viewer against DI Home Rentals. The linked reference could not be retrieved by the web tool; the supplied screenshots are the layout authority for this revision. No DI content, photography, amenities, host identity or processor name is reused.
+
+- Silo 2 displays ten existing amenities in two groups of five, with separate locally authored outline SVGs. All fourteen existing items remain in the full amenities dialog with icons.
+- Sleeping cards have image labels, bed/location icons and text drawn from the supplied original Silo 2 copy. The known whole-suite bed arrangement remains above the cards; no unsupported bed allocation or reference-site linen/TV/storage descriptions are added. The remaining four properties still need their original sleeping/editorial content migrated; the full Silo 2 example is the section-design review.
+- All five properties share the new framed booking form with independent date/guest fields, calendar/person icons on the right and a centered olive action. The desktop card is sticky and can scroll within the visible viewport. On phones a bottom launcher appears while the normal panel is out of view and opens a scrollable drawer. The original form is moved, not copied, so dates, guest limits, quote and event handlers remain shared. Closing or resizing restores it to the normal page column.
+- The property photo viewer fills the phone viewport, with a property title/count header, circular close/arrow buttons, a contained full photograph and a horizontal thumbnail strip. Keyboard arrows, thumbnail selection, swipe and Escape are supported. All photos remain property-specific; Silo 2's two source sleeping photos remain extra gallery entries.
+
+Latest client artifact: `releases/silosuites-netlify-client-preview-2026-11-26-property-refinements.zip`. This is HTML review only. Plugin 0.3.13 and native Elementor templates are unchanged; no staging/live upload or real booking/payment operation is performed.
+
 # Client revision: preserve the existing site, improve booking
 
 The client's feedback supersedes the earlier full-site visual redesign. Preserve the existing live Homepage, Hot Springs and Local Guide layouts and copy. Limit their future changes to performance work and adding the availability search to the homepage. The live site was not edited in this revision.

@@ -1,3 +1,5 @@
+import { initPropertyGallery } from './property-gallery.mjs';
+import { initMobilePropertyBooking } from './mobile-property-booking.mjs';
 import { startingRateLabel } from './client-starting-rates.mjs';
 import './assets/booking-reviews.js';
 import { initQuickBooking } from './quick-booking.mjs';
@@ -102,6 +104,7 @@ if (chosenSuite) {
   $$('[data-property-open]').forEach(button => button.addEventListener('click', () => openDialog(document.getElementById(button.dataset.propertyOpen), button)));
   initPropertyNavigation();
   initPropertyMap();
+  initMobilePropertyBooking(openDialog,closeDialog);
   document.querySelectorAll('[data-ssb-reviews]').forEach(window.SiloSuitesReviews.mount);
 }
 function initPropertyNavigation() {
@@ -154,8 +157,8 @@ function initPropertyNavigation() {
 
 function updateLinks() { $$('[data-carry-dates]').forEach(a => { a.href = withState(a.getAttribute('href')); }); }
 function syncForms() {
-  $$('[data-date-label="in"]').forEach(el => { el.textContent = formatDate(state.checkIn); });
-  $$('[data-date-label="out"]').forEach(el => { el.textContent = formatDate(state.checkOut); });
+  $$('[data-date-label="in"]').forEach(el => { el.textContent = !state.checkIn&&el.closest('[data-property-search]') ? 'Select date' : formatDate(state.checkIn); });
+  $$('[data-date-label="out"]').forEach(el => { el.textContent = !state.checkOut&&el.closest('[data-property-search]') ? 'Select date' : formatDate(state.checkOut); });
   $$('[data-guests]').forEach(select => {
     if (!select.options.length) select.innerHTML = Array.from({ length: chosenSuite?.capacity || MAX_GUESTS }, (_, n) => `<option value="${n + 1}">${n + 1} ${n ? 'guests' : 'guest'}</option>`).join('');
     select.value = String(state.guests);
@@ -308,19 +311,7 @@ $('#hero-next')?.addEventListener('click', () => {
   $('#hero-next').setAttribute('aria-label', `Show ${heroIndex === 0 ? 'the silo interior' : 'the silo exterior'} photograph`);
 });
 
-if (chosenSuite) {
-  const gallery = propertyPhotos(chosenSuite,true);
-  let index = 0;
-  function galleryImage() {
-    $('#lightbox-image').src = `assets/${gallery[index]}`;
-    $('#lightbox-image').alt = `${chosenSuite.name}, property reference photograph ${index + 1}`;
-    $('#gallery-counter').textContent = `${index + 1} / ${gallery.length}`;
-    $('#lightbox-title').textContent = chosenSuite.name;
-  }
-  $$('[data-gallery]').forEach(button => button.addEventListener('click', () => { index = Number(button.dataset.gallery); galleryImage(); openDialog($('#lightbox-dialog'), button); }));
-  $$('[data-gallery-step]').forEach(button => button.addEventListener('click', () => { index = (index + Number(button.dataset.galleryStep) + gallery.length) % gallery.length; galleryImage(); }));
-  $('#lightbox-dialog').addEventListener('keydown', event => { if (['ArrowLeft', 'ArrowRight'].includes(event.key)) { event.preventDefault(); index = (index + (event.key === 'ArrowRight' ? 1 : -1) + gallery.length) % gallery.length; galleryImage(); } });
-}
+if (chosenSuite) initPropertyGallery(chosenSuite,propertyPhotos(chosenSuite,true),openDialog,closeDialog);
 
 commit();
 

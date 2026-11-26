@@ -68,3 +68,38 @@ body[data-page='stays'] .search-date:hover{background-color:#fff}
 
 .search-submit .search-icon{width:22px;height:22px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(min-width:651px) and (max-width:1000px){.property-other-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 26 November review: icon amenities, complete sleeping cards and booking frame. */
+.property-icon{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.property-amenity-columns .stay-amenities li{align-items:flex-start;gap:12px;line-height:1.5;min-height:26px}
+.property-amenity-columns .stay-amenities li>span{color:var(--ink)}
+.property-amenity-columns .property-icon,.amenity-group .property-icon,.sleep-arrangements .property-icon,.sleep-grid .property-icon{color:#52604a;margin-top:1px}
+.amenity-group li{align-items:center;gap:14px}.amenity-group li>span{color:var(--ink)}
+.sleep-arrangements{display:flex;align-items:center;gap:10px;font-size:15px!important}
+.sleep-grid{align-items:stretch;gap:22px}.sleep-grid figure{border-radius:12px}.sleep-photo{position:relative}.sleep-grid button{border-radius:0}.sleep-grid img{display:block;aspect-ratio:1.6;border-radius:0}
+.sleep-photo-label{position:absolute;top:14px;left:14px;padding:5px 10px;background:#fff;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;pointer-events:none}
+.sleep-grid figcaption{padding:22px}.sleep-grid figcaption strong{font-size:22px}.sleep-grid figcaption p{font-size:15px;line-height:1.6;color:var(--muted);margin-top:12px}.sleep-grid figcaption p:first-of-type{display:flex;align-items:center;gap:8px;color:var(--ink)}
+.property-booking-widget{padding:16px;border:1px solid var(--rule);border-radius:10px;margin-top:24px;background:#fff}
+.stay-booking .property-booking-widget .search-form{padding:0;margin:0;gap:10px}
+.stay-booking .search-date,.stay-booking .search-guests{position:relative;min-width:0;border:1px solid var(--rule)!important;border-radius:6px;padding:14px 36px 14px 12px;min-height:76px}
+.stay-booking .search-date::after{display:none}.stay-booking .search-date>.property-icon,.stay-booking .search-guests>.property-icon{position:absolute;right:12px;bottom:17px;color:var(--muted);width:17px;height:17px}
+.stay-booking .search-guests{grid-column:1/-1}.stay-booking .search-guests select{padding:8px 0 0;background-image:none;font-size:16px;cursor:pointer;max-width:100%}
+.stay-booking .search-date [data-date-label]{font-size:14px;margin-top:7px}.stay-booking .search-form .button{margin-top:4px;min-height:54px;justify-content:center;gap:14px;letter-spacing:.025em}.stay-booking .search-form .button .property-icon{width:18px;height:18px}
+.stay-booking .search-error:empty{display:none}.stay-booking .sample-note{margin-top:18px}
+@media(min-width:801px){.stay-booking{max-height:calc(100dvh - var(--property-header-height,100px) - var(--property-nav-height,60px) - 40px);overflow-y:auto;scrollbar-width:thin}}
+.mobile-booking[hidden]{display:none}.mobile-booking-dialog{padding:0;background:#fff;border:0;border-radius:16px 16px 0 0;width:100%;max-width:none;margin:auto 0 0;max-height:calc(100dvh - 30px);overflow:auto;overscroll-behavior:contain}
+.mobile-booking-dialog>.dialog-header{position:sticky;top:0;background:#fff;z-index:1;padding:18px 22px;border-bottom:1px solid var(--rule)}.mobile-booking-dialog h2{font-family:var(--serif);font-size:25px}.mobile-booking-dialog .close-button{border:1px solid var(--rule);border-radius:50%;width:44px;height:44px}.mobile-booking-dialog .stay-booking{border:0;box-shadow:none;padding:22px 22px calc(22px + env(safe-area-inset-bottom));margin:0;border-radius:0}.mobile-booking-dialog #booking-heading,.mobile-booking-dialog #booking-heading+p{display:none}.mobile-booking-dialog .property-booking-widget{margin-top:0}
+
+/* Spacious photo viewer with full property gallery, thumbnails and touch controls. */
+.lightbox-dialog{width:min(1200px,calc(100% - 48px));height:calc(100dvh - 48px);max-height:calc(100dvh - 48px);background:#fff;border-radius:12px;overflow:hidden}
+.lightbox-dialog[open]{display:flex;flex-direction:column}.lightbox-dialog .dialog-header{flex:none;min-height:78px;padding:18px 24px;border-bottom:1px solid var(--rule);gap:15px}.gallery-heading{display:flex;align-items:center;gap:24px;min-width:0}.lightbox-dialog .dialog-header h2{font:600 24px/1.2 var(--serif)}#gallery-counter{font:500 13px var(--sans);white-space:nowrap;color:var(--muted)}
+.lightbox-dialog .close-button,.lightbox-nav button{width:48px;height:48px;min-width:48px;padding:0;border:1px solid var(--rule);border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--ink)}.lightbox-dialog .close-button{flex-shrink:0;font-size:29px}
+.gallery-stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:24px 70px}.lightbox-dialog #lightbox-image{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;touch-action:pan-y pinch-zoom}
+.lightbox-nav{position:absolute;inset:auto 20px 22px;display:flex;justify-content:space-between;padding:0;pointer-events:none}.lightbox-nav button{pointer-events:auto;box-shadow:0 3px 10px #00000012}.lightbox-nav button:first-child .property-icon{transform:rotate(180deg)}
+.gallery-thumbnails{position:relative;flex:none;display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:18px 24px;border-top:1px solid var(--rule);scrollbar-width:thin;overscroll-behavior:contain}.gallery-thumbnails button{flex:0 0 100px;height:76px;border:2px solid transparent;border-radius:9px;padding:3px;background:#fff}.gallery-thumbnails button[aria-pressed=true]{border-color:#52604a}.gallery-thumbnails img{display:block;width:100%;height:100%;object-fit:cover;border-radius:5px}
+@media(max-width:800px){
+ .stay-booking .property-booking-widget{padding:14px}.stay-booking{scroll-margin-top:160px}.mobile-booking{gap:12px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -3px 18px #0000000a}.mobile-booking .button{border-radius:7px;gap:8px;padding-inline:16px}.mobile-booking .property-icon{width:18px;height:18px}.mobile-booking p{max-width:42%}.mobile-booking p span{font-size:12px}.suite-main{padding-bottom:100px}
+ .lightbox-dialog{width:100%;max-width:none;height:100dvh;max-height:100dvh;margin:0;border-radius:0}.lightbox-dialog .dialog-header{padding:18px 20px;min-height:86px}.lightbox-dialog .dialog-header h2{font-size:23px}.gallery-heading{gap:16px;flex-wrap:wrap;row-gap:6px}.gallery-stage{padding:20px 20px 76px}.lightbox-dialog #lightbox-image{border-radius:10px}.lightbox-nav{inset:auto 20px 18px}.gallery-thumbnails{padding:14px 20px calc(14px + env(safe-area-inset-bottom));gap:10px}.gallery-thumbnails button{flex-basis:84px;height:66px}
+}
+@media(max-width:600px){.sleep-grid{grid-template-columns:1fr;gap:20px}.sleep-grid figcaption{padding:20px}.property-amenity-columns{grid-template-columns:1fr;gap:28px}.property-amenity-columns .stay-amenities{gap:14px}.stay-booking .search-date .eyebrow{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.gallery-thumbnails{scroll-behavior:auto}}

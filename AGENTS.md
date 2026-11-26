@@ -2,6 +2,7 @@
 
 ## Current client direction — 16 November 2026
 
+- 26 November HTML review: show ten sourced amenities with individual outline icons, fuller sleeping cards with image labels and existing client text, a framed booking form with calendar/guest icons, a phone booking launcher/drawer preserving the same form, and a full-screen photo viewer with thumbnail strip and circular previous/next controls. Use the supplied DI screenshots for layout only. Keep white surfaces. Native Elementor/plugin migration follows design review; do not imply the HTML revision is already installed.
 - Preserve the original live Homepage, Hot Springs and Local Guide designs and client wording. Work on their performance and a minimal availability-search insertion, not a marketing-page redesign.
 - Suite search fields have distinct complete borders and spacing: check-in, check-out, guests and submit. Keep the phone grid clearly separated and stack on very narrow screens (23 November).
 - Exception to white popup backgrounds: the date/availability picker uses #81ad7b with white text, with distinguishable selected/range/disabled states (client review, 23 November). Other dialogs stay white.
