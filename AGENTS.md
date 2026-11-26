@@ -61,11 +61,12 @@ The user requires a version update for every plugin update.
 
 ## Elementor delivery
 
+- Current staging release (26 November): Design Importer 0.3.2 and Booking 0.3.15. Use docs/STAGING-INTEGRATION-2026-11-26.md. Seven booking-only saved templates preserve original marketing/header/footer. Silo 2 is the complete supplied editorial example; migrate the other properties' own remaining copy before launch. No payment/reservation/webhook synchronization claim.
 - The original reference export is `elementor-3801-2026-11-11.json`; preserve it unchanged.
-- `tools/build_elementor.py` generates native homepage templates and the design-importer's payload from `elementor/` source files.
+- `tools/build_elementor.py` dispatches the current booking-only scope to `tools/build_current_booking.py`. Historical homepage templates through 0.2.6 are retained as artifacts, not included in the current payload.
 - Canonical release version: `elementor/release.json`. Keep the design-importer PHP header/runtime constant, readme stable tag/changelog, payload, and ZIP names consistent.
 - `tools/package_elementor.py` rejects changes to an existing release ZIP without a version increment. Do not bypass that check.
 - The design importer only installs media and saved templates. Keep it independent of Hostaway credentials and booking operations; imported editorial content must work with the importer deactivated.
-- The three small HTML widgets contain styles, search preview, and mobile navigation only. Keep editorial content native. Date search must not claim live availability until the booking connector supports it.
+- Current property HTML widgets contain styles, the Leaflet map and interaction behavior. Editorial content and popup bodies stay native. Shortcode widgets render the Booking plugin's real-data components; do not export the prototype's sample search/calendar into the current WordPress delivery.
 
-- Property templates: run `tools/build_property_elementor.py` after `tools/build_elementor.py` before packaging. Native popup containers own editorial content; `elementor/property-runtime.js` only supplies behaviour. Preserve Elementor document CSS scope when moving popup content into dialogs, and disable that runtime in editor mode. Read `elementor/PROPERTY-IMPORT.md` for client editing instructions.
+- Property templates: run `tools/build_property_elementor.py` after `tools/build_elementor.py` before packaging; it recognizes the current scope and does not regenerate historical designs. Native popup containers own editorial content; `elementor/current-booking-runtime.js` supplies current behavior (property-runtime.js is historical). Preserve Elementor document CSS scope when moving content into dialogs, and disable runtime behavior in editor mode. Read `elementor/PROPERTY-IMPORT.md` for client editing instructions.

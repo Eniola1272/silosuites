@@ -11,6 +11,10 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'elementor'
 RELEASE = json.loads((OUT / 'release.json').read_text())
 VERSION = RELEASE['version']
+if RELEASE.get('scope') == 'booking-only':
+    import build_current_booking
+    build_current_booking.build()
+    raise SystemExit(0)
 SOURCE = json.loads((ROOT / RELEASE['source_export']).read_text())
 ASSETS = json.loads((OUT / 'source-assets.json').read_text())
 BY_NAME = {a['filename']: a for a in ASSETS}

@@ -45,3 +45,14 @@
 
 .ssb-search>button[type=submit]{display:flex;align-items:center;justify-content:space-between;gap:12px}.ssb-search-icon{width:22px;height:22px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(min-width:651px) and (max-width:1000px){.ssb-related .ssb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* The reviewed, provider-backed property form. */
+.ssb-property-panel{padding:26px;background:#fff;border:1px solid var(--rule);border-radius:12px;box-shadow:0 6px 18px #0000000a}
+.ssb-property-panel h3{font-size:28px;margin:0 0 12px}.ssb-property-panel>p{font-size:15px;margin:12px 0;color:#595d54}
+.ssb-property-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px;border:1px solid var(--rule);border-radius:10px;margin:24px 0 18px}
+.ssb-property-form>[data-panel-date],.ssb-property-form>label{position:relative;min-width:0;min-height:76px;border:1px solid var(--rule);border-radius:6px;padding:14px 36px 14px 12px;background:#fff;color:var(--ink);text-align:left}
+.ssb-property-form small{display:block;font-size:10px;letter-spacing:.04em;text-transform:uppercase}.ssb-property-form [data-panel-in],.ssb-property-form [data-panel-out]{display:block;font-size:14px;margin-top:7px;white-space:nowrap}
+.ssb-property-form svg{position:absolute;right:12px;bottom:17px;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:#595d54}
+.ssb-property-form>label{grid-column:1/-1}.ssb-property-form select{appearance:none;border:0;border-radius:0;min-height:28px;padding:8px 0 0;background-image:none;font:16px Figtree,Arial,sans-serif}
+.ssb-property-form>[data-panel-continue]{grid-column:1/-1;background:var(--olive);color:#fff;border-radius:5px;min-height:54px;margin-top:4px;font-size:14px;font-weight:600;padding-inline:12px}
+.ssb-property-panel [data-panel-status]:empty{display:none}.ssb-facts{display:flex;flex-wrap:wrap;gap:8px 20px;font:15px/1.6 Figtree,Arial,sans-serif;color:#595d54}

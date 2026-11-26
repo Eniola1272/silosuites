@@ -101,3 +101,9 @@ User confirmed https://darkseagreen-butterfly-103736.hostingersite.com/ as stagi
 ## Booking URL metadata check — 12 November 2026
 
 A further authenticated GET of listing metadata checked only the `bookingEngineUrls` field. It was empty or absent on all five returned listings. No reservation, guest, payment or inventory endpoint was called. This is not proof that the booking website is unpublished: the field may depend on account/API configuration. Native booking-website publication, URLs, optional extras and payment support still need dashboard/provider verification. A sanitised report is kept in ignored `.secrets/hostaway-booking-urls.json`.
+
+## Real WordPress adapter read proof 26 November 2026
+
+The actual Booking 0.3.14 PHP adapter, loaded in an isolated WordPress installation, successfully read metadata and 61 calendar days for each of the five individual properties and validated one provider-calculated quote per property. Eligible published review responses returned counts 52/62/34/11/0 for Silo 1/2/3/4/Dairy. The probe was allowlisted to authentication, listings, calendars, version-2 priceDetails and reviews. No reservation/payment/guest/message endpoint or inventory mutation was used. Local test settings and the temporary server token were restored/cleared afterward. This is real provider browsing proof, not a Hostinger deployment or completed booking-sync proof.
+
+The client still has not provided Stripe access. Custom WordPress reservation/payment creation, optional-extra persistence, duplicate/recovery handling, authenticated webhook processing, channel inventory blocking and operational messaging remain pending account-specific test proof. Current calendar reads cache 60 seconds, quote availability is refreshed, and eligible review reads cache 15 minutes; metadata refresh is explicit.

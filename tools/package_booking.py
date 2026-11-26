@@ -9,7 +9,7 @@ version=re.search(r'\* Version: ([0-9]+\.[0-9]+\.[0-9]+)',source).group(1)
 assert "const VERSION = '"+version+"';" in source
 readme=(PLUGIN/'readme.txt').read_text()
 assert 'Stable tag: '+version+'\n' in readme and '= '+version+' =' in readme
-required=['silosuites-booking.php','includes/class-hostaway-client.php','includes/class-availability-service.php','includes/frontend.php','includes/widgets.php','includes/card-rates.php','data/starting-rates.json','includes/class-review-service.php','assets/reviews.js','assets/reviews.css','assets/booking.js','assets/booking.css','readme.txt']
+required=['silosuites-booking.php','includes/class-hostaway-client.php','includes/class-availability-service.php','includes/frontend.php','includes/page-routes.php','includes/widgets.php','includes/card-rates.php','data/starting-rates.json','includes/class-review-service.php','assets/reviews.js','assets/reviews.css','assets/booking.js','assets/booking.css','readme.txt']
 for name in required:
  p=PLUGIN/name
  assert p.is_file() and not p.is_symlink(), 'Missing required runtime file: '+name

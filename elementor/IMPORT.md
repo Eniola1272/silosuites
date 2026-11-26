@@ -1,3 +1,7 @@
+# Current delivery notice
+
+The instructions below describe the historical marketing redesign. Do not deploy those home/header/footer concepts over the original client site. For the current booking-only Design Importer 0.3.2 and Booking 0.3.15, use [the staging guide](../docs/STAGING-INTEGRATION-2026-11-26.md) and [current property editing instructions](PROPERTY-IMPORT.md).
+
 Current release: **0.2.6**. This includes the reviewed exterior-hero homepage, six native stay cards, guest reviews, Natural Tan story section, image-led guide, FAQs, custom date picker, updated footer, and property gallery button without a photo count. The per-property calendar is explicitly a sample preview; live checkout is not enabled by this design installer.
 
 **Updating an existing staging page:** Installing/importing this release adds new versioned saved templates. It does not modify content already inserted into a page. Duplicate/back up the page first. Open the review copy in Elementor, remove the old template's top-level content, then insert the matching **v0.2.6** saved template from My Templates. Avoid appending a complete template below the old one: that duplicates sections and runtime IDs. Carry over any client edits deliberately. Replace header/footer content separately in their Theme Builder parts if using global parts. The importer does not change their display conditions.

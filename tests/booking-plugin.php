@@ -99,7 +99,7 @@ try{
  wp_set_current_user(0);$n=count($calls);
  ssb_test(is_wp_error(\SiloSuites\Booking\refresh_metadata())&&is_wp_error(\SiloSuites\Booking\save_mapping([]))&&count($calls)===$n,'Anonymous operations rejected before HTTP');
  ob_start();\SiloSuites\Booking\admin_page();ssb_test(ob_get_clean()==='','No anonymous diagnostics');
- echo 'PASS: Phase 4 availability, quote service, calendar parsing, composite group blocking, transient caching, safe mapping and admin authorization.';
+ echo 'PASS: Phase 4 availability, quote service, calendar parsing, online group exclusion, transient caching, safe mapping and admin authorization.';
 }finally{
  remove_filter('pre_http_request',$mock,10);putenv('SILOSUITES_HOSTAWAY_ACCOUNT_ID');putenv('SILOSUITES_HOSTAWAY_CLIENT_SECRET');
  if(isset($key))delete_transient($key);delete_transient('ssb_discovery_cooldown');delete_option('ssb_discovery_lock');

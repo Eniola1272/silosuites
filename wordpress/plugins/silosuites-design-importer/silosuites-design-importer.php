@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Silo Suites Design Importer
- * Description: Imports the supplied Silo Suites media and editable Elementor homepage and property templates. Does not change the live homepage or connect to Hostaway.
- * Version: 0.2.6
+ * Description: Imports the supplied Silo Suites media and editable Elementor booking and property templates. Does not change the live homepage or connect to Hostaway.
+ * Version: 0.3.2
  * Requires at least: 6.8
  * Requires PHP: 7.4
  * Author: Homlay
@@ -13,7 +13,8 @@
 namespace SiloSuites\DesignImporter;
 
 defined( 'ABSPATH' ) || exit;
-const VERSION = '0.2.6';
+const VERSION = '0.3.2';
+const TEMPLATE_NAMES = ['booking-search','booking-checkout','property-silo-1','property-silo-2','property-silo-3','property-silo-4','property-dairy'];
 
 add_action( 'admin_menu', function () {
     add_management_page( 'Silo Suites Design', 'Silo Suites Design', 'manage_options', 'silosuites-design', __NAMESPACE__ . '\\admin_page' );
@@ -29,11 +30,11 @@ add_action( 'admin_post_ssdi_import_design', function () {
     $result = import_design( 1, $pending );
     if ( $batch ) {
         if ( is_wp_error( $result ) ) { wp_send_json_error( array( 'message' => $result->get_error_message() ), 400 ); }
-        $complete = 10 === count( $result ) && ! $pending;
-        if ( $complete ) { set_transient( 'ssdi_result_' . get_current_user_id(), 'Imported successfully. All ten saved templates are ready.', 120 ); }
-        wp_send_json_success( array( 'complete' => $complete, 'templates' => count( $result ), 'total' => 10 ) );
+        $complete = count( TEMPLATE_NAMES ) === count( $result ) && ! $pending;
+        if ( $complete ) { set_transient( 'ssdi_result_' . get_current_user_id(), 'Imported successfully. All seven saved templates are ready.', 120 ); }
+        wp_send_json_success( array( 'complete' => $complete, 'templates' => count( $result ), 'total' => count( TEMPLATE_NAMES ) ) );
     }
-    $message = is_wp_error( $result ) ? $result->get_error_message() : ( $pending ? 'Step saved. Click Continue one step to resume; completed content is preserved.' : 'Imported successfully. All ten saved templates are ready.' );
+    $message = is_wp_error( $result ) ? $result->get_error_message() : ( $pending ? 'Step saved. Click Continue one step to resume; completed content is preserved.' : 'Imported successfully. All seven saved templates are ready.' );
     set_transient( 'ssdi_result_' . get_current_user_id(), $message, 120 );
     wp_safe_redirect( admin_url( 'tools.php?page=silosuites-design' ) );
     exit;
@@ -47,7 +48,7 @@ function admin_page() {
     ?>
     <div class="wrap">
         <h1>Silo Suites Design</h1>
-        <p>Version <?php echo esc_html( VERSION ); ?>. Import the original media, homepage and property templates, editable popup sections, and header/footer sections into this site's Elementor library.</p>
+        <p>Version <?php echo esc_html( VERSION ); ?>. Import the original media, current booking/search/checkout templates and five property templates with editable popup content into this site's Elementor library.</p>
         <p>This creates saved templates only. It does not replace pages, change the homepage, connect to Hostaway, or create bookings.</p>
         <?php $message = get_transient( 'ssdi_result_' . get_current_user_id() ); ?>
         <?php if ( $message ) : ?>
@@ -64,7 +65,7 @@ function admin_page() {
                 <?php wp_nonce_field( 'ssdi_import_design' ); ?>
                 <?php submit_button( 'Import Silo Suites design' ); ?>
                 <p><button type="submit" class="button" name="ssdi_compat" value="1">Continue one step</button> — standard page submission, useful if automatic import reports a network error.</p>
-                <noscript><p>JavaScript is unavailable. Each submission imports one item; repeat until all ten templates are ready.</p></noscript>
+                <noscript><p>JavaScript is unavailable. Each submission imports one item; repeat until all seven templates are ready.</p></noscript>
             </form>
             <p id="ssdi-import-progress" role="status" aria-live="polite"></p>
             <script>
@@ -93,7 +94,7 @@ function admin_page() {
                             if (!response.ok || !result.success) throw new Error(result.data && result.data.message || 'Import paused. Reload this page and continue.');
                             progress.textContent = result.data.templates + ' of ' + result.data.total + ' templates ready. Preparing any remaining media or templates…';
                             if (result.data.complete) {
-                                progress.textContent = 'All ten templates imported successfully.';
+                                progress.textContent = 'All seven templates imported successfully.';
                                 window.location.reload();
                                 return;
                             }
@@ -118,12 +119,10 @@ function admin_page() {
             <?php endforeach; ?>
             </ul>
         <?php endif; ?>
-        <h2>Choose the right template</h2>
-        <p><strong>Home content</strong> uses your existing theme's header and footer. Insert it into a new draft using Elementor Full Width.</p>
-        <p><strong>Complete homepage</strong> includes the new navigation and footer. Use Elementor Canvas to avoid duplicate theme headers and footers.</p>
-        <p><strong>Header and Footer</strong> are independent saved sections with their own styles. With Elementor Pro, create the matching Theme Builder part and insert its saved section. Review and set display conditions there; this importer does not activate site-wide conditions.</p>
-        <p>Use the content-only homepage with Elementor Full Width when your Theme Builder header and footer are active.</p>
-        <p>The date form is a design preview. It validates dates but does not claim live availability. The Hostaway booking connector is a separate implementation.</p>
+        <h2>Use only on staging first</h2>
+        <p>Seven current saved templates are included: Our suites, Checkout review, and five individual property pages. No homepage, Hot Springs, Local Guide, header or footer replacement is included.</p>
+        <p>Insert a template into its own draft/private page using Elementor Full Width and keep the original site header/footer. Activate Silo Suites Booking 0.3.14 or later to render the live-data widgets. A connection/mapping check is required. Payment and reservation creation remain disabled.</p>
+        <p>Silo Suite 2 contains the supplied full editorial and popup content. The other four templates contain verified room facts, original photos, reviews, map and host story; their complete property descriptions/amenities/rules must be migrated and approved before launch.</p>
         <p>After importing, you can deactivate this installer. The Media Library assets and native Elementor content remain.</p>
     </div>
     <?php
@@ -188,12 +187,24 @@ function import_design( $max_work = null, &$pending = null ) {
                 if ( null !== $max_work && $work >= $max_work ) { $pending = true; return current_templates(); }
                 $temporary = wp_tempnam( $filename );
                 if ( ! $temporary || ! copy( $file, $temporary ) ) { return new \WP_Error( 'ssdi_copy_failed', 'Could not prepare a bundled image for import.' ); }
-                $id = media_handle_sideload( array( 'name' => $filename, 'tmp_name' => $temporary ), 0 );
+                // SVGs are locally authored, checksum-verified payload icons only. This filter is
+                // removed immediately; it does not enable arbitrary SVG uploads in WordPress.
+                $allow_svg = function($mimes) { $mimes['svg']='image/svg+xml'; return $mimes; };
+                $svg_dimensions = function($data,$attachment_id) { return get_post_mime_type($attachment_id)==='image/svg+xml' ? array_merge(is_array($data)?$data:[],['width'=>24,'height'=>24]) : $data; };
+                if ( substr($filename,-4)==='.svg' ) {
+                    $svg=file_get_contents($file);
+                    if ( ! preg_match('/^<svg\s[^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"/',$svg) || preg_match('/<(?!\/?(?:svg|path|rect|circle)\b)|(?:href|on[a-z]+)\s*=|<!|<\?/i',$svg) ) { @unlink($temporary); return new \WP_Error('ssdi_icon','A bundled icon could not be verified.'); }
+                    add_filter('upload_mimes',$allow_svg);
+                    add_filter('wp_update_attachment_metadata',$svg_dimensions,1,2);
+                }
+                try { $id = media_handle_sideload( array( 'name' => $filename, 'tmp_name' => $temporary ), 0 ); }
+                finally { remove_filter('upload_mimes',$allow_svg);remove_filter('wp_update_attachment_metadata',$svg_dimensions,1); }
                 if ( is_wp_error( $id ) ) { @unlink( $temporary ); return $id; }
                 update_post_meta( $id, '_ssdi_source_sha256', $asset['sha256'] );
                 update_post_meta( $id, '_wp_attachment_image_alt', sanitize_text_field( $asset['alt'] ) );
                 ++$work;
             }
+            if(substr($filename,-4)==='.svg')wp_update_attachment_metadata($id,['width'=>24,'height'=>24]);
             $url = wp_get_attachment_url( $id );
             if ( ! $url ) { return new \WP_Error( 'ssdi_media_url', 'An imported image has no Media Library URL.' ); }
             $mapping[ $asset['template_url'] ] = array( 'id' => (int) $id, 'url' => $url );
@@ -207,12 +218,12 @@ function import_design( $max_work = null, &$pending = null ) {
         }
         $history = get_option( 'ssdi_import_history', array() );
         if ( ! isset( $history[ VERSION ] ) ) { $history[ VERSION ] = array( 'templates' => array() ); }
-        foreach ( array( 'home-content', 'home-complete', 'header', 'footer', 'property', 'property-complete', 'popup-about', 'popup-amenities', 'popup-rules', 'popup-cancellation' ) as $name ) {
+        foreach ( TEMPLATE_NAMES as $name ) {
             $existing_id = isset( $history[ VERSION ]['templates'][ $name ] ) ? $history[ VERSION ]['templates'][ $name ] : 0;
             if ( $existing_id && 'elementor_library' === get_post_type( $existing_id ) ) { continue; }
             if ( null !== $max_work && $work >= $max_work ) { $pending = true; return current_templates(); }
             $data = json_decode( file_get_contents( $payload . $name . '.json' ), true );
-            $expected_type = ( in_array( $name, array( 'header', 'footer' ), true ) || 0 === strpos( $name, 'popup-' ) ) ? 'section' : 'page';
+            $expected_type = 'page';
             if ( ! is_array( $data ) || empty( $data['content'] ) || $expected_type !== $data['type'] ) { return new \WP_Error( 'ssdi_template', 'A bundled template is invalid.' ); }
             $data = rewrite_media( $data, $mapping );
             $temporary = wp_tempnam( $name . '.json' );

@@ -2,24 +2,35 @@
 Contributors: homlay
 Requires at least: 6.8
 Requires PHP: 7.4
-Stable tag: 0.2.6
+Stable tag: 0.3.2
 License: GPLv2 or later
 
-Installs supplied media, editable homepage and property pages, popup-content sections, and header/footer sections.
+Installs original media and seven current booking/property Elementor templates. Preserves original marketing pages and theme header/footer.
 
 == Installation ==
-1. Activate Elementor.
+1. Keep Elementor active. Install Silo Suites Booking 0.3.14 or later for the live-data components.
 2. Upload and activate this ZIP as a WordPress plugin.
-3. Open Tools > Silo Suites Design and click Import Silo Suites design.
-4. Insert the saved Home content template in a new draft with Elementor Full Width, or the Complete homepage template with Elementor Canvas.
-5. Check the new draft on desktop and phone before replacing anything on the live site.
-6. To use global header/footer parts with Elementor Pro, create each part in Theme Builder and insert its matching saved section. Set display conditions after review. Use the content-only homepage with Elementor Full Width alongside global parts.
+3. Open Tools > Silo Suites Design > Import Silo Suites design. Wait for all seven saved templates; Continue one step is available if automatic fetch fails.
+4. Insert each v0.3.2 template once into a separate draft/private staging page using Elementor Full Width. Do not replace the original Homepage, Hot Springs, Local Guide, header or footer.
+5. In Tools > Silo Suites Booking, refresh metadata, save the five property mappings and choose the seven staging page destinations.
+6. Review desktop/phone, pricing, routing and edited popup content on the frontend before any production decision.
 
-This creates templates and Media Library images only. Existing pages and the homepage are not changed. An administrator with unfiltered_html capability must perform the import. Styles, booking preview, map and interaction widgets supply functional code; editorial content and popup content use native Elementor elements. See PROPERTY-IMPORT.md for the property editing workflow. The date form is a preview and never claims live availability or creates reservations. No Hostaway credentials are included or read.
+The importer creates saved templates and Media Library assets only. It never publishes, replaces existing pages, changes Theme Builder conditions, connects to Hostaway or creates bookings. An administrator with unfiltered_html capability must run it. Editorial/popup content uses native Elementor widgets; functional styles/map/gallery/sticky/drawer behavior stay in the named HTML widgets. Property shortcodes use the separate Booking plugin; no prototype fixtures or review snapshots are included.
 
-The plugin may be deactivated after import. Repeating an import reuses this version's saved templates and images; it does not overwrite client edits.
+Silo Suite 2 has the supplied full source content and four native editable popup containers. The other four templates have their own verified photos, room facts, reviews, booking panel, location and source host story; their remaining original editorial/amenity/policy content needs migration and approval before launch. Native page content is not automatically overwritten by Hostaway.
+
+The importer can be deactivated after insertion. Repeating an import reuses this version's saved templates and images and preserves client edits. Updating the plugin/importing a new version does not update content already inserted into a page. Use a backed-up review copy to replace the old root once; do not duplicate complete templates on one page. Bundled SVG icons are verified and temporarily permitted only during the controlled import; arbitrary SVG uploads are not enabled. Font and Leaflet licenses are included.
 
 == Changelog ==
+= 0.3.2 =
+Remove the browser default dialog width limit so the native photo viewer fills the phone viewport. Retain narrow-phone form stacking and locally embedded fonts.
+
+= 0.3.1 =
+Refine native Elementor sticky navigation and remove the duplicate heading/frame from the mobile booking drawer. No provider operation change.
+
+= 0.3.0 =
+Import only the current seven booking/property templates and original media; no marketing page or header/footer redesign. Native editable Silo 2 popup/sleeping/amenity content, five-photo galleries, mobile photo viewer and booking drawer. Uses Booking 0.3.14 or later for real provider data.
+
 = 0.2.6 =
 Synchronise reviewed homepage with native editable six-stay cards, exterior hero, guest reviews, tan family story, image-led guide and FAQs. Preserve custom calendar and footer. Gallery button has no photo count.
 

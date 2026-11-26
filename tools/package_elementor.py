@@ -66,6 +66,8 @@ def release(name,data):
 
 
 def main():
+    if CONFIG.get('scope')=='booking-only':
+        return package_current()
     php=(PLUGIN/'silosuites-design-importer.php').read_text()
     readme=(PLUGIN/'readme.txt').read_text()
     assert re.search(r'\* Version: '+re.escape(VERSION)+r'\s',php)
@@ -99,5 +101,45 @@ def main():
     release(f'silosuites-property-delivery-{VERSION}.zip',archive([('PROPERTY-IMPORT.md',(ROOT/'elementor/PROPERTY-IMPORT.md').read_bytes()),(f'silosuites-design-importer-{VERSION}.zip',installer),*[(name,(ROOT/'elementor'/name).read_bytes()) for name in names if '-property-' in name or '-popup-' in name]]))
     print('PASS: template structure, unique IDs, native widgets, media checksums, version consistency, payload parity, and immutable release checks.')
 
+
+def package_current():
+    php=(PLUGIN/'silosuites-design-importer.php').read_text();readme=(PLUGIN/'readme.txt').read_text()
+    assert f'* Version: {VERSION}' in php and f"const VERSION = '{VERSION}';" in php
+    assert f'Stable tag: {VERSION}\n' in readme and f'= {VERSION} =' in readme
+    parts=CONFIG['templates'];assert len(parts)==7 and not any(x in parts for x in ['home-content','home-complete','header','footer'])
+    entries=[]
+    for part in parts:
+        path=ROOT/'elementor'/f'silosuites-{part}-{VERSION}.json';data=json.loads(path.read_text());ids=set();headings=[]
+        def walk(nodes):
+            for node in nodes:
+                assert re.fullmatch('[a-f0-9]{8}',node['id']) and node['id'] not in ids;ids.add(node['id'])
+                assert node['elType'] in ('container','widget') and isinstance(node['elements'],list)
+                if node['elType']=='widget':
+                    assert node['widgetType'] in ('heading','text-editor','button','image','html','shortcode','icon-list')
+                    if node['widgetType']=='heading' and node['settings'].get('header_size')=='h1':headings.append(node)
+                walk(node['elements'])
+        walk(data['content']);assert len(headings)==1 and data['type']=='page' and data['version']=='0.4'
+        assert path.read_bytes()==(PLUGIN/'payload'/(part+'.json')).read_bytes()
+        assert not any(x in path.read_text() for x in ['client_secret','access_token','hostingersite.com','127.0.0.1','Boho 405','Stillwater','distinctive','favourite','sampleQuote'])
+        entries.append((path.name,path.read_bytes()))
+    manifest=json.loads((PLUGIN/'payload/media-manifest.json').read_text());assert len(manifest)>=29
+    for asset in manifest:
+        assert Path(asset['filename']).name==asset['filename']
+        path=PLUGIN/'payload/assets'/asset['filename'];assert path.is_file() and not path.is_symlink() and hashlib.sha256(path.read_bytes()).hexdigest()==asset['sha256']
+        if path.suffix=='.svg':
+            import xml.etree.ElementTree as ET
+            tree=ET.fromstring(path.read_text());assert tree.tag=='{http://www.w3.org/2000/svg}svg'
+            for node in tree.iter():
+                assert node.tag.split('}')[-1] in ('svg','path','rect','circle')
+                assert not any(k.lower().startswith('on') or 'href' in k.lower() for k in node.attrib)
+    installer_entries=[]
+    for path in sorted(PLUGIN.rglob('*')):
+        if path.is_file():
+            assert not path.is_symlink() and path.suffix.lower() in ('.php','.txt','.json','.png','.jpg','.jpeg','.svg')
+            installer_entries.append((CONFIG['plugin_slug']+'/'+str(path.relative_to(PLUGIN)),path.read_bytes()))
+    OUTPUT.mkdir(exist_ok=True)
+    release(f'silosuites-design-importer-{VERSION}.zip',archive(installer_entries))
+    release(f'silosuites-booking-templates-{VERSION}.zip',archive(entries+[('PROPERTY-IMPORT.md',(ROOT/'elementor/PROPERTY-IMPORT.md').read_bytes()),('NOTICE-fonts-and-map.txt',(PLUGIN/'NOTICE-fonts-and-map.txt').read_bytes())]))
+    print('PASS: seven native booking-only templates, IDs/widget types, original media and SVG checksums, payload parity and immutable release validation. No marketing replacements or credentials bundled.')
 
 if __name__=='__main__':main()

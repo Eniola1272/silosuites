@@ -1,6 +1,16 @@
 {
-  "version": "0.2.6",
+  "version": "0.3.2",
   "source_export": "elementor-3801-2026-11-11.json",
   "elementor_schema": "0.4",
-  "plugin_slug": "silosuites-design-importer"
+  "plugin_slug": "silosuites-design-importer",
+  "scope": "booking-only",
+  "templates": [
+    "booking-search",
+    "booking-checkout",
+    "property-silo-1",
+    "property-silo-2",
+    "property-silo-3",
+    "property-silo-4",
+    "property-dairy"
+  ]
 }

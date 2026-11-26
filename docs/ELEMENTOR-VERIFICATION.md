@@ -1,3 +1,19 @@
+# Current booking delivery verification 26 November 2026
+
+Design Importer 0.3.2 and Booking 0.3.15 were exercised on an isolated fresh WordPress 7.1.5 / Elementor 4.4.2 / PHP 8.2.29 installation with SQLite integration 1.8.0. No Elementor Pro binary was bundled or required for these page widgets; the staging site's existing global header/footer setup is preserved and still needs its own review.
+
+Seven real Elementor imports succeeded, with 44 original/locally authored media assets. Repeating import reused templates/media, and the original homepage settings stayed unchanged. A native Silo 2 popup heading and its color were edited through the Elementor document save API, persisted, and rendered in its moved dialog with the saved color. The importer was deactivated before frontend tests. Editorial structure uses native containers/headings/text/images/buttons/icon lists; PHP shortcodes supply dynamic booking/review/fact components. Four Silo 2 popup containers and seven icon-list widgets remained native.
+
+`tests/current-staging-setup.php` covers import, idempotence, native saves and selected page routing permissions. `tests/current-staging-browser.mjs` covers five matching property galleries, ten icon amenities/full popup list, rating/reviews, three alternatives, phone gallery/drawer and date/guest state, narrow layout, homepage/results routing, fresh provider-calculated checkout review and blocked/error states. Its provider HTTP is explicitly synthetic, so no real reservation/payment can occur. `tests/booking-plugin.php` and `tests/booking-live-service.php` cover provider parsing, quote reconciliation, invalid input, missing dates/restrictions, permissions, caching and fail-closed errors. Standalone review, card-rate and group exclusion tests also pass.
+
+Separately, `tools/verify_hostaway_wp_staging.php` exercised the actual PHP adapter inside WordPress against the real Hostaway account on 26 November. All five mapped properties returned metadata, 61 calendar days, one validated provider-calculated quote and eligible published review responses. Eligible review counts were Silo 1 52, Silo 2 62, Silo 3 34, Silo 4 11 and Dairy 0. Only aggregate results were printed. The probe allowed authentication, listings, calendars, price calculation and public-review reads; it did not access reservation/guest/payment/message operations and restored local test settings afterward.
+
+The raw Silo 2 JSON was also imported through Elementor’s native local-source importer with the media installer deactivated: all 36 referenced asset URLs resolved to the local Media Library. `tests/current-staging-entrypoints.mjs` verifies the original-style homepage button CSS class opens the correct property calendar and reaches the selected WordPress checkout review without visiting the single-property page.
+
+These checks verify the deliverable locally and its real provider read adapter. They do not verify Hostinger's current configuration, Elementor Pro/theme conditions, real phone hardware, payment processing, reservations, optional extras, webhooks, inventory holds or operational messages. The new files have not been installed remotely. Follow STAGING-INTEGRATION-2026-11-26.md and complete its acceptance checks after upload. Silo 2 has complete supplied editorial content; the other four properties' remaining original copy/policies/amenities still need migration and approval.
+
+The earlier verification notes below describe historical releases and are not the current deployment instructions.
+
 # Elementor homepage verification
 
 ## Header and footer release 0.1.1

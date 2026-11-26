@@ -17,29 +17,39 @@ function public_properties() {
   $metadata=[];foreach($snapshot as $r)if((string)$r['id']===($map[$slug]??'')){$metadata=$r;break;}
   $connected=$service->property($slug);$image=$post?get_the_post_thumbnail_url($post,'large'):false;
   $url=$slug==='dairy'?'/the-dairy-suite/':'/silo-suite-'.substr($slug,-1).'/';
-  $rows[]=['slug'=>$slug,'starting_rate'=>published_starting_rate($slug,$post),'name'=>$post?$post->post_title:$name,'description'=>$post?wp_strip_all_tags($post->post_excerpt):'','image'=>$image?:($metadata['images'][0]??''),'capacity'=>$metadata['personCapacity']??null,'bedrooms'=>$metadata['bedroomsNumber']??null,'beds'=>$metadata['bedsNumber']??null,'bathrooms'=>$metadata['bathroomsNumber']??null,'url'=>home_url($url),'connected'=>!is_wp_error($connected),'reason'=>is_wp_error($connected)?$connected->get_error_message():''];
+  $rows[]=['slug'=>$slug,'starting_rate'=>published_starting_rate($slug,$post),'name'=>$post?$post->post_title:$name,'description'=>$post?wp_strip_all_tags($post->post_excerpt):'','image'=>$image?:($metadata['images'][0]??''),'capacity'=>$metadata['personCapacity']??null,'bedrooms'=>$metadata['bedroomsNumber']??null,'beds'=>$metadata['bedsNumber']??null,'bathrooms'=>$metadata['bathroomsNumber']??null,'url'=>routed_url($slug,$url),'connected'=>!is_wp_error($connected),'reason'=>is_wp_error($connected)?$connected->get_error_message():''];
  }
  return $rows;
 }
-function checkout_url() { $page=get_page_by_path('checkout');return $page?get_permalink($page):home_url('/checkout/'); }
+function checkout_url() { return routed_url('checkout','/checkout/'); }
 function frontend_assets() {
  wp_enqueue_style('silosuites-booking',plugins_url('assets/booking.css',dirname(__DIR__).'/silosuites-booking.php'),[],VERSION);
  wp_enqueue_style('silosuites-reviews',plugins_url('assets/reviews.css',dirname(__DIR__).'/silosuites-booking.php'),[],VERSION);
  wp_enqueue_script('silosuites-reviews',plugins_url('assets/reviews.js',dirname(__DIR__).'/silosuites-booking.php'),[],VERSION,true);
  wp_enqueue_script('silosuites-booking',plugins_url('assets/booking.js',dirname(__DIR__).'/silosuites-booking.php'),['silosuites-reviews'],VERSION,true);
- static $configured=false;if(!$configured){$configured=true;wp_add_inline_script('silosuites-booking','window.SiloSuitesBooking='.wp_json_encode(['api'=>rest_url('silosuites/v1/'),'checkout'=>checkout_url(),'suites'=>home_url('/our-silo-suites/'),'properties'=>public_properties()],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT).';','before');}
+ static $configured=false;if(!$configured){$configured=true;wp_add_inline_script('silosuites-booking','window.SiloSuitesBooking='.wp_json_encode(['api'=>rest_url('silosuites/v1/'),'checkout'=>checkout_url(),'suites'=>suites_url(),'properties'=>public_properties()],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT).';','before');}
 }
 /** Compatibility helper: the group reservation invitation was removed at the client's request. */
 function group_contact_html() { return ''; }
 function render_component($type,$property='') {
  frontend_assets();
+ if($type==='facts'){
+  foreach(public_properties() as $row)if($row['slug']===$property){
+   if(!$row['connected'])return '<p>Property details are unavailable until the Hostaway connection is verified.</p>';
+   $items=[];foreach(['capacity'=>'guests','bedrooms'=>'bedrooms','beds'=>'beds','bathrooms'=>'bathrooms'] as $key=>$label)if(isset($row[$key]))$items[]='<span>'.esc_html($row[$key].' '.((float)$row[$key]===1.0?rtrim($label,'s'):$label)).'</span>';
+   return '<div class="ssb-facts">'.implode('',$items).'</div>';
+  }
+  return '';
+ }
  if($type==='rating')return '<a class="ssr-property-rating" data-property-rating data-property="'.esc_attr($property).'" data-api="'.esc_url(rest_url('silosuites/v1/reviews')).'" href="#sp-reviews" hidden></a>';
  if($type==='reviews')return '<div class="ssb-app" data-ssb-reviews data-property="'.esc_attr($property).'" data-api="'.esc_url(rest_url('silosuites/v1/reviews')).'"><h2>Guest reviews</h2><p role="status">Loading reviews…</p></div>';
  if($type==='related'&&!isset(properties()[$property]))return '<p>Choose an individual suite for the other properties section.</p>';
- $props=public_properties();$config=['api'=>esc_url_raw(rest_url('silosuites/v1/')),'checkout'=>checkout_url(),'type'=>$type,'property'=>$property,'suites'=>home_url('/our-silo-suites/'),'properties'=>$props];
+ $props=public_properties();$config=['api'=>esc_url_raw(rest_url('silosuites/v1/')),'checkout'=>checkout_url(),'type'=>$type,'property'=>$property,'suites'=>suites_url(),'properties'=>$props];
  return '<div class="ssb-app" '.($type==='related'?'data-ssb-related ':'').'data-ssb-config="'.esc_attr(wp_json_encode($config)).'"><p class="ssb-loading" role="status">Loading booking options…</p></div>';
 }
 add_shortcode('silosuites_properties',function(){return render_component('properties');});
+add_shortcode('silosuites_facts',function($attrs){$a=shortcode_atts(['property'=>'silo-2'],$attrs);return render_component('facts',sanitize_key($a['property']));});
+add_shortcode('silosuites_search_form',function(){return render_component('search-form');});
 add_shortcode('silosuites_search',function(){return render_component('search');});
 add_shortcode('silosuites_booking',function($attrs){$a=shortcode_atts(['property'=>'silo-2'],$attrs);return render_component('booking',sanitize_key($a['property']));});
 add_shortcode('silosuites_related_properties',function($attrs){$a=shortcode_atts(['property'=>'silo-2'],$attrs);return render_component('related',sanitize_key($a['property']));});

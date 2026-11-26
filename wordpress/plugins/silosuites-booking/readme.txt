@@ -2,7 +2,7 @@
 Contributors: homlay
 Requires at least: 6.8
 Requires PHP: 7.4
-Stable tag: 0.3.13
+Stable tag: 0.3.15
 License: GPLv2 or later
 
 Server-side Hostaway live availability search, property mapping and quote calculation.
@@ -20,6 +20,12 @@ This plugin is independent of Silo Suites Design Importer. It adds live booking 
 Deactivate to stop using these diagnostics. No scheduled jobs are registered. A future data-removal workflow must explicitly address server token caches and retained mapping/snapshots; deactivation preserves settings.
 
 == Changelog ==
+= 0.3.15 =
+Use singular room/bed/bathroom labels for a count of one in provider room facts and cards. No Hostaway adapter or transactional behavior change.
+
+= 0.3.14 =
+Add the reviewed inline property booking form backed by Hostaway calendars and quotes, selected staging page routing, a homepage-only search form and provider room facts. Preserve date/guest state across property and related widgets. Payment and reservation writes remain disabled.
+
 = 0.3.13 =
 Use a magnifying glass on Find a stay. Show three other-property cards across on desktop, two columns on tablets and one on phones. Retain Book Direct labels and exclude the current property.
 
@@ -82,6 +88,9 @@ Reviews are cached for 15 minutes. Only published guest-to-host reviews with boo
 
 Explore other properties: [silosuites_related_properties property="silo-2"], or choose Explore other properties in the booking widget. Property selects the current suite to exclude. Cards use client-editable Suite content and verified provider metadata; no speculative rates are shown. Existing redesigned .sp-property pages receive this section automatically. Host story/photo remain native editorial content, not plugin-owned copy.
 
-Title rating: [silosuites_rating property="silo-2"] or Property rating widget mode. Place it beside the native property title above the gallery, and give the reviews section the HTML ID sp-reviews. Ratings reuse the eligible visible review count and ten-point scale; unrated properties show No reviews yet. Related properties now show at most two alternatives, plus View all properties.
+Title rating: [silosuites_rating property="silo-2"] or Property rating widget mode. Place it beside the native property title above the gallery, and give the reviews section the HTML ID sp-reviews. Ratings reuse the eligible visible review count and ten-point scale; unrated properties show No reviews yet. Related properties now show at most three alternatives, plus View all properties.
 
 Card starting rates: edit Suite content > the individual property > Property card starting rate. Values are in USD; leave blank to hide the starting rate. These are published marketing prices, not live calendar prices or stay totals. Hostaway remains authoritative for the price after dates are chosen. Original published defaults: Silo 1 $150, Silo 2 $165, Silo 3 $165, Silo 4 $159, Dairy $159.
+
+Staging page routing: Tools > Silo Suites Booking > Booking page destinations. Choose separate published/private WordPress pages for results, checkout and each individual property. Existing marketing pages and slugs are not changed.
+Homepage search only: [silosuites_search_form]. Property room metadata: [silosuites_facts property="silo-2"]. Metadata is refreshed by the administrator; calendars are read on demand with a 60-second cache, quotes refresh the calendar, and eligible reviews use a 15-minute cache. No webhook/reservation/payment synchronization is installed in this build.

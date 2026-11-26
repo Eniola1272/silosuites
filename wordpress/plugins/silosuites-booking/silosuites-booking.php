@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Silo Suites Booking
  * Description: Server-side Hostaway live availability search, property mapping and quote calculation.
- * Version: 0.3.13
+ * Version: 0.3.15
  * Requires at least: 6.8
  * Requires PHP: 7.4
  * Author: Homlay
@@ -11,12 +11,13 @@
  */
 namespace SiloSuites\Booking;
 defined( 'ABSPATH' ) || exit;
-const VERSION = '0.3.13';
+const VERSION = '0.3.15';
 
 require_once __DIR__ . '/includes/class-hostaway-client.php';
 require_once __DIR__ . '/includes/class-availability-service.php';
 require_once __DIR__ . '/includes/class-review-service.php';
 require_once __DIR__ . '/includes/card-rates.php';
+require_once __DIR__ . '/includes/page-routes.php';
 require_once __DIR__ . '/includes/frontend.php';
 
 function properties() {
@@ -158,6 +159,7 @@ function admin_page() {
     <?php foreach ( properties() as $slug => $label ) : ?><tr><th><label for="ssb-<?php echo esc_attr( $slug ); ?>"><?php echo esc_html( $label ); ?></label></th><td><select id="ssb-<?php echo esc_attr( $slug ); ?>" name="mapping[<?php echo esc_attr( $slug ); ?>]"><option value="">Not mapped</option>
     <?php if ( ! empty( $mapping[ $slug ] ) && ! in_array( $mapping[ $slug ], array_column( $snapshot['listings'] ?? array(), 'id' ), true ) ) : ?><option selected value="">Previous ID absent from latest snapshot — remap required</option><?php endif; ?>
     <?php foreach ( $snapshot['listings'] ?? array() as $row ) : ?><option value="<?php echo esc_attr( $row['id'] ); ?>" <?php selected( $mapping[ $slug ] ?? '', $row['id'] ); ?>><?php echo esc_html( $row['id'] . ' — ' . $row['name'] ); ?></option><?php endforeach; ?></select></td></tr><?php endforeach; ?></table><?php submit_button( 'Save listing mapping' ); ?></form>
+    <?php page_routes_form(); ?>
     <h2>REST API Endpoints</h2>
     <ul>
         <li><code>GET /wp-json/silosuites/v1/availability?check_in=YYYY-MM-DD&amp;check_out=YYYY-MM-DD&amp;guests=N</code></li>
