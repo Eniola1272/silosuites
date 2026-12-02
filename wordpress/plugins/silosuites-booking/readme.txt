@@ -2,7 +2,7 @@
 Contributors: homlay
 Requires at least: 6.8
 Requires PHP: 7.4
-Stable tag: 0.3.15
+Stable tag: 0.4.0
 License: GPLv2 or later
 
 Server-side Hostaway live availability search, property mapping and quote calculation.
@@ -13,13 +13,21 @@ Server-side Hostaway live availability search, property mapping and quote calcul
 3. Open Tools > Silo Suites Booking and run the read-only connection check.
 4. Map the five individual properties to the verified listing IDs.
 
-Only authentication, listing metadata, calendar availability, price calculation and public review reads are implemented. The safe metadata snapshot is administrator-only. No guest, reservation, payment or message endpoint is called. API tokens are server-side transients, never rendered. Credentials are read from server configuration, not saved in plugin options. Provider error bodies are never displayed or logged.
+Hostaway operations remain limited to authentication, listing metadata, calendar availability, price calculation and public review reads. The safe metadata snapshot is administrator-only. No Hostaway guest, reservation, payment or message endpoint is called. API tokens are server-side transients, never rendered. Credentials are read from server configuration, not saved in plugin options. Provider error bodies are never displayed or logged.
 
-This plugin is independent of Silo Suites Design Importer. It adds live booking widgets and a checkout review, but does not install webhooks, collect card details, charge payments or create reservations. API access alone is not proof of payment, add-on or group-inventory capabilities. A previous successful metadata snapshot is preserved on error and labelled with its timestamp.
+This plugin is independent of Silo Suites Design Importer. Public booking widgets remain browsing/checkout review only. No reservation or webhook operation is implemented. Separately, Tools > Silo Suites Stripe test can perform an administrator-only $1 USD test authorization through Stripe-hosted fields and cancel that test authorization. It cannot capture, refund or accept live keys. This is not guest checkout or proof of Hostaway payment linkage. API access alone is not proof of payment, add-on or inventory synchronization. A previous successful metadata snapshot is preserved on error and labelled with its timestamp.
+
+== Optional Stripe test diagnostics ==
+Set WP_ENVIRONMENT_TYPE to local or staging, SILOSUITES_STRIPE_TEST_ENABLED to boolean true, and configure SILOSUITES_STRIPE_TEST_PUBLISHABLE_KEY / SILOSUITES_STRIPE_TEST_SECRET_KEY in protected server configuration. Equivalent environment variables are supported (enable flag: 1). HTTPS is required on staging; local HTTP is accepted only on loopback. This does not enable public checkout. Keys must be test-mode keys from the existing Hostaway-connected Stripe account.
+
+Only an administrator with a valid REST session nonce can start, inspect, cancel or reset a test. The server fixes the amount at $1 USD, currency USD, cards only and manual capture. No capture endpoint exists. Retry the same test after a timeout; do not manually delete its local state. A server reference is stored before network I/O and reused with Stripe idempotency. After 23 hours an unresolved creation requires investigation rather than automatic recreation. A stalled request lock also fails closed for investigation. Reset is allowed only after provider-verified cancellation. Test records contain references/status only, no API/client secrets or card details. Credentials and this diagnostic are not automatically configured by uploading the ZIP.
 
 Deactivate to stop using these diagnostics. No scheduled jobs are registered. A future data-removal workflow must explicitly address server token caches and retained mapping/snapshots; deactivation preserves settings.
 
 == Changelog ==
+= 0.4.0 =
+Add opt-in, administrator-only Stripe test authorization diagnostics with hosted Payment Element, fixed $1 USD manual authorization, server-verified status and cancellation. Reject live keys/production environments, require REST nonce/capability, persist idempotency before network I/O, reject mismatched test responses and block duplicate/concurrent or expired ambiguous retries. Public checkout and all Hostaway reservation/payment writes remain disabled.
+
 = 0.3.15 =
 Use singular room/bed/bathroom labels for a count of one in provider room facts and cards. No Hostaway adapter or transactional behavior change.
 

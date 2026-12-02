@@ -140,7 +140,7 @@ All five properties passed real Hostaway metadata/calendar/quote/review reads th
 
 ## Payment and reservation milestone
 
-The client still needs to grant access to the **same Stripe account already connected to Hostaway**. Before any reservation/payment test, agree a safe Hostaway test environment/listing and procedure, verify automatic-charge rules, and prove all existing optional extras, taxes and payment-method linkage. Test-mode Stripe keys alone do not make a live Hostaway reservation safe to create.
+Update 1 December: test keys for the **same Stripe account already connected to Hostaway** were saved privately and an isolated local Stripe authorization/cancellation passed. Booking 0.4.0 provides opt-in administrator test diagnostics; it does not enable public checkout or copy local keys to staging. See [payment test setup and evidence](PAYMENT-TEST-PROCEDURE.md). Before any Hostaway reservation test, agree a safe listing/date/contact procedure, resolve the existing 100% charge-on-reservation rule, and prove all existing optional extras, taxes and payment-method linkage. Test-mode Stripe keys alone do not make a live Hostaway reservation safe to create.
 
 The next implementation must cover payment authorization/SCA, reservation creation, duplicate prevention, failed/uncertain payment recovery, webhook authentication/retries/reconciliation, provider inventory blocking and existing guest confirmations/automations. Keep the WordPress checkout route; do not substitute a hosted checkout without an approved scope change. No live migration or booking-ready claim until these pass.
 

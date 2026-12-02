@@ -6,7 +6,7 @@ Current staging delivery — 26 November 2026. Preserve the original Homepage, H
 
 Follow [the staging installation guide](docs/STAGING-INTEGRATION-2026-11-26.md).
 
-- [Booking 0.3.15](releases/silosuites-booking-0.3.15.zip): server-only Hostaway browsing, inline property form, calendar/quote/reviews, room facts, page destinations and homepage search insertion.
+- [Booking 0.4.0](releases/silosuites-booking-0.4.0.zip): existing Hostaway browsing plus opt-in administrator-only Stripe test authorization diagnostics. Public checkout/reservations remain disabled. Prior staging browsing release: [0.3.15](releases/silosuites-booking-0.3.15.zip).
 - [Design Importer 0.3.2](releases/silosuites-design-importer-0.3.2.zip): original media and seven native Elementor booking/property templates. It creates saved templates only; it never publishes or replaces pages.
 - [Native template ZIP 0.3.2](releases/silosuites-booking-templates-0.3.2.zip): optional manual Elementor import after the importer installs media.
 - [Client editing instructions](elementor/PROPERTY-IMPORT.md): photos, sleeping cards, icon lists and native popup containers.
@@ -25,7 +25,9 @@ Actual plugin/PHP reads against the real Hostaway account passed for all five pr
 
 ## Booking operations still pending
 
-Online payments and reservation creation remain disabled. The client is still arranging access to the same Stripe account connected to Hostaway. An approved safe test procedure, current optional-extra/payment rules, reservation/payment lifecycle, duplicate/recovery handling, webhooks/reconciliation and provider inventory/message proof are required before calling the site booking-ready. A browsing quote is not an inventory hold. No live migration is authorized by this staging delivery.
+Public payments and reservation creation remain disabled. On 1 December the user saved test keys privately; Stripe account-read access, hosted form/key pairing, a declined test card, retry on the same PaymentIntent, server-verified $1 manual test authorization and cancellation passed locally. Booking 0.4.0 adds that opt-in administrator diagnostic; it cannot capture or create Hostaway reservations. It is not configured or installed on Hostinger by this local work. A read-only configuration check found a 100% charge-on-reservation rule and live-mode Hostaway Stripe public keys for all five properties. Its applicability to the intended direct test still needs verification. Six optional listing fees were returned for each silo, and none for Dairy; eligibility and reservation/payment persistence remain unproven. An approved safe test procedure, reservation/payment lifecycle, duplicate/recovery handling, webhooks/reconciliation and provider inventory/message proof are required before calling the site booking-ready. A browsing quote is not an inventory hold. No live migration is authorized by this staging delivery.
+
+For key entry with paste and reveal controls, run `python3 tools/configure_stripe_test.py --browser` locally. The one-use loopback form accepts test keys only and verifies secret-key account access through Stripe's read-only account endpoint before private storage. This does not prove publishable-key pairing, Hostaway account linkage, or payment operation. See [payment test procedure](docs/PAYMENT-TEST-PROCEDURE.md).
 
 ## HTML and Netlify design review
 

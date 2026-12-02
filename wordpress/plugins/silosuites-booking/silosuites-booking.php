@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Silo Suites Booking
  * Description: Server-side Hostaway live availability search, property mapping and quote calculation.
- * Version: 0.3.15
+ * Version: 0.4.0
  * Requires at least: 6.8
  * Requires PHP: 7.4
  * Author: Homlay
@@ -11,7 +11,7 @@
  */
 namespace SiloSuites\Booking;
 defined( 'ABSPATH' ) || exit;
-const VERSION = '0.3.15';
+const VERSION = '0.4.0';
 
 require_once __DIR__ . '/includes/class-hostaway-client.php';
 require_once __DIR__ . '/includes/class-availability-service.php';
@@ -19,6 +19,8 @@ require_once __DIR__ . '/includes/class-review-service.php';
 require_once __DIR__ . '/includes/card-rates.php';
 require_once __DIR__ . '/includes/page-routes.php';
 require_once __DIR__ . '/includes/frontend.php';
+require_once __DIR__ . '/includes/class-stripe-test-client.php';
+require_once __DIR__ . '/includes/stripe-test.php';
 
 function properties() {
     return array(

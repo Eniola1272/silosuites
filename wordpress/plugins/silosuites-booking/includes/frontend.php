@@ -57,7 +57,7 @@ add_shortcode('silosuites_rating',function($attrs){$a=shortcode_atts(['property'
 add_shortcode('silosuites_reviews',function($attrs){$a=shortcode_atts(['property'=>'silo-2'],$attrs);return render_component('reviews',sanitize_key($a['property']));});
 add_shortcode('silosuites_checkout',function(){return render_component('checkout');});
 
-/** Narrow anonymous browsing endpoints. No reservation/payment endpoints are registered. */
+/** Narrow anonymous browsing endpoints. No anonymous reservation/payment operation exists. */
 function public_response($result) {
  $code=200;
  if(is_wp_error($result)){$code=strpos($result->get_error_code(),'ssb_rate')===0?429:400;$result=['status'=>'error','message'=>$result->get_error_message(),'code'=>$result->get_error_code()];}
