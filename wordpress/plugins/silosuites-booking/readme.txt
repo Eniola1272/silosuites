@@ -2,7 +2,7 @@
 Contributors: homlay
 Requires at least: 6.8
 Requires PHP: 7.4
-Stable tag: 0.4.0
+Stable tag: 0.5.1
 License: GPLv2 or later
 
 Server-side Hostaway live availability search, property mapping and quote calculation.
@@ -13,18 +13,31 @@ Server-side Hostaway live availability search, property mapping and quote calcul
 3. Open Tools > Silo Suites Booking and run the read-only connection check.
 4. Map the five individual properties to the verified listing IDs.
 
-Hostaway operations remain limited to authentication, listing metadata, calendar availability, price calculation and public review reads. The safe metadata snapshot is administrator-only. No Hostaway guest, reservation, payment or message endpoint is called. API tokens are server-side transients, never rendered. Credentials are read from server configuration, not saved in plugin options. Provider error bodies are never displayed or logged.
+By default Hostaway operations remain browsing only: authentication, listing metadata, calendar availability, price calculation and public review reads. Version 0.5.0 adds a separately enabled, access-code-protected staging guest TEST checkout that can create real test reservations for one administrator-approved suite/date window. It never attaches Stripe test payment methods to Hostaway or marks test money paid there. API tokens remain server-only. Provider error bodies are not displayed or logged.
 
-This plugin is independent of Silo Suites Design Importer. Public booking widgets remain browsing/checkout review only. No reservation or webhook operation is implemented. Separately, Tools > Silo Suites Stripe test can perform an administrator-only $1 USD test authorization through Stripe-hosted fields and cancel that test authorization. It cannot capture, refund or accept live keys. This is not guest checkout or proof of Hostaway payment linkage. API access alone is not proof of payment, add-on or inventory synchronization. A previous successful metadata snapshot is preserved on error and labelled with its timestamp.
+This plugin is independent of Silo Suites Design Importer. Tools > Silo Suites guest checkout configures the opt-in staging guest flow. The existing checkout widget/shortcode switches to guest testing only after setup; no template reimport is required. Hosted Stripe TEST card fields authorize the server-owned Hostaway quote, then the service creates one real test reservation, verifies its details/finance and blocked dates, and captures the Stripe TEST payment. No real funds move and Hostaway remains unpaid. Live production checkout is not supported by this test release. Real account/inventory behavior must be accepted on staging before declaring booking synchronization verified.
+
+Private team access requires a 16+ character code, a same-site browser session and CSRF protection. Tester contacts, quote snapshots and optional admin-entered Stripe/webhook secrets are encrypted using authenticated server-side encryption. Server constants/environment keys remain supported. Use a new controlled test email alias never used for a Hostaway reservation; an existing contact is rejected to avoid payment-profile reuse. Test reservations carry an explicit TEST name, source reference and host note. Normal Hostaway automations may still run. No payment method is attached to its live processor.
+
+Stripe test and authenticated Hostaway webhook receivers queue idempotent server reconciliation; scheduled reconciliation and manual status/admin checks are also available. Real external webhook delivery and cron operation need acceptance checks on the host. An ambiguous reservation create is never repeated automatically; a persisted provider reference is searched instead. Unresolved orders/night locks fail closed for administrator investigation. Cancel real test reservations manually in Hostaway and check their state again before resetting the guest checkout. Captured Stripe TEST activity is not real money and must not be recorded as an offline live payment.
 
 == Optional Stripe test diagnostics ==
 Set WP_ENVIRONMENT_TYPE to local or staging, SILOSUITES_STRIPE_TEST_ENABLED to boolean true, and configure SILOSUITES_STRIPE_TEST_PUBLISHABLE_KEY / SILOSUITES_STRIPE_TEST_SECRET_KEY in protected server configuration. Equivalent environment variables are supported (enable flag: 1). HTTPS is required on staging; local HTTP is accepted only on loopback. This does not enable public checkout. Keys must be test-mode keys from the existing Hostaway-connected Stripe account.
 
 Only an administrator with a valid REST session nonce can start, inspect, cancel or reset a test. The server fixes the amount at $1 USD, currency USD, cards only and manual capture. No capture endpoint exists. Retry the same test after a timeout; do not manually delete its local state. A server reference is stored before network I/O and reused with Stripe idempotency. After 23 hours an unresolved creation requires investigation rather than automatic recreation. A stalled request lock also fails closed for investigation. Reset is allowed only after provider-verified cancellation. Test records contain references/status only, no API/client secrets or card details. Credentials and this diagnostic are not automatically configured by uploading the ZIP.
 
-Deactivate to stop using these diagnostics. No scheduled jobs are registered. A future data-removal workflow must explicitly address server token caches and retained mapping/snapshots; deactivation preserves settings.
+Deactivate to stop the checkout and diagnostics. When guest testing is enabled, a one-minute reconciliation job is registered. Deactivation clears the plugin's recurring/single reconciliation hooks and preserves private order/settings records for investigation. Do not delete unresolved orders, night locks or server token caches as an attempted recovery. Define a retention/export/deletion procedure before production use; completed test orders are not automatically deleted.
 
 == Changelog ==
+= 0.5.1 =
+Keep property-panel guidance accurate when guest testing is enabled. Prevent advancing from a failed extra reprice, display the checkout reference for recovery, and clear the used email alias when starting another test.
+
+= 0.5.0 =
+Add opt-in private-staging guest checkout with server-priced optional extras and finance snapshots, hosted Stripe TEST payment authorization/capture, real administrator-scoped Hostaway test reservations, reservation/finance/inventory verification, encrypted private records, same-site sessions/CSRF and team code. Add authenticated idempotent webhook receivers, scheduled/manual reconciliation and recovery without blindly retrying reservation creation. Preserve the 0.4.1 portrait-card fix. No live keys or live monetary payment enabled.
+
+= 0.4.1 =
+Constrain suite-card photos to a shared landscape frame with cover cropping, including portrait Silo Suite 4 images under Elementor's height:auto rule. Preserve related-card proportions and reserve image space before loading. No booking or payment behavior changed.
+
 = 0.4.0 =
 Add opt-in, administrator-only Stripe test authorization diagnostics with hosted Payment Element, fixed $1 USD manual authorization, server-verified status and cancellation. Reject live keys/production environments, require REST nonce/capability, persist idempotency before network I/O, reject mismatched test responses and block duplicate/concurrent or expired ambiguous retries. Public checkout and all Hostaway reservation/payment writes remain disabled.
 

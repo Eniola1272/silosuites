@@ -33,6 +33,12 @@ function frontend_assets() {
 function group_contact_html() { return ''; }
 function render_component($type,$property='') {
  frontend_assets();
+ if($type==='checkout' && checkout_test_enabled()){
+  $type='guest-checkout';
+  wp_enqueue_script('silosuites-guest-stripe','https://js.stripe.com/v3/',[],null,true);
+  wp_enqueue_script('silosuites-guest-checkout',plugins_url('assets/guest-checkout.js',dirname(__DIR__).'/silosuites-booking.php'),['silosuites-guest-stripe','silosuites-booking'],VERSION,true);
+  wp_enqueue_style('silosuites-guest-checkout',plugins_url('assets/guest-checkout.css',dirname(__DIR__).'/silosuites-booking.php'),[],VERSION);
+ }
  if($type==='facts'){
   foreach(public_properties() as $row)if($row['slug']===$property){
    if(!$row['connected'])return '<p>Property details are unavailable until the Hostaway connection is verified.</p>';

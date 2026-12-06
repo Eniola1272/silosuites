@@ -1,5 +1,7 @@
 # Payment integration: current evidence and test procedure
 
+3 December update: Booking 0.5.1 now implements the selected Stripe-TEST/real-Hostaway-test-reservation guest flow, disabled until administrator setup. Use [the current team test guide](GUEST-CHECKOUT-TEAM-TEST-2026-12-03.md). The 0.4.0 diagnostic milestone below remains historical. Actual real-reservation and remote delivery acceptance is still pending.
+
 Status: 1 December 2026. Booking 0.4.0 adds administrator-only Stripe test authorization diagnostics. Hostaway and public checkout remain read-only. No live payment, Hostaway reservation or inventory mutation has been made. A real Stripe test-mode authorization was verified and canceled without capture.
 
 The user saved test-mode Stripe keys privately and confirmed they belong to the account connected to Hostaway. Stripe account-read access and the actual Payment Element/key pairing passed locally. Only the five live properties are available for Hostaway testing. The user proposed manually cancelling test reservations afterward. This is a workable cleanup approach to assess, not yet an approved property/date/contact test or proof that a test payment can flow through Hostaway's live processor.

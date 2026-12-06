@@ -40,7 +40,7 @@ final class Availability_Service {
         return new \WP_Error('ssb_metadata','Refresh Hostaway property metadata before accepting bookings.');
     }
     public function get_property_calendar($id,$in,$out,$fresh=false) {
-        $key='ssb_cal_'.hash('sha256',$this->client->cache_namespace().'|'.$id.'|'.$in.'|'.$out);
+        $key='ssb_cal_'.hash('sha256',$this->client->cache_namespace().'|'.$id.'|'.$in.'|'.$out.'|'.get_option('ssb_inventory_revision','0'));
         $cached=$fresh?false:get_transient($key); if (is_array($cached)) return $cached;
         $days=$this->client->calendar($id,$in,$out);
         if (!is_wp_error($days)) set_transient($key,$days,60);
@@ -78,13 +78,14 @@ final class Availability_Service {
         }
         return ['status'=>'success','check_in'=>$in,'check_out'=>$out,'nights'=>$n,'guests'=>$guests,'properties'=>$rows,'holds_inventory'=>false];
     }
-    public function generate_quote($slug,$in,$out,$guests=1,$fresh=false) {
+    public function generate_quote($slug,$in,$out,$guests=1,$fresh=false,$extras=[],$private=false) {
         $n=$this->validate_dates($in,$out);if (is_wp_error($n)) return $n;
         $guests=$this->validate_guests($guests);if (is_wp_error($guests)) return $guests;
         $p=$this->property($slug);if (is_wp_error($p)) return $p;
         $ok=$this->check($p,$in,$out,$guests,$n,$fresh);if (is_wp_error($ok)) return $ok;
-        $price=$this->client->price_details($p['id'],$in,$out,$guests);if (is_wp_error($price)) return $price;
+        $price=$this->client->price_details($p['id'],$in,$out,$guests,true,$extras,$private);if (is_wp_error($price)) return $price;
         $quote=['status'=>'success','property'=>$slug,'property_name'=>$p['name'],'check_in'=>$in,'check_out'=>$out,'nights'=>$n,'guests'=>$guests,'currency'=>$p['currency'],'total'=>$price['total_price'],'components'=>$price['components'],'checked_at_utc'=>gmdate('c'),'expires_at_utc'=>gmdate('c',time()+300),'holds_inventory'=>false,'checkout_enabled'=>false];
+        if($private)$quote['finance_components']=$price['finance_components'];
         return $quote;
     }
 }

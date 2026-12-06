@@ -2,6 +2,8 @@
 
 Use this guide for `https://darkseagreen-butterfly-103736.hostingersite.com/`. This installs the reviewed booking design and connects browsing to Hostaway. It does not enable payments or create reservations. Keep the original Homepage, Hot Springs, Local Guide and header/footer.
 
+3 December supplement: for opt-in guest checkout with Stripe TEST payments and real Hostaway test reservations, update Booking to 0.5.1 and follow [the team test setup](GUEST-CHECKOUT-TEAM-TEST-2026-12-03.md). The native design/import steps below are unchanged. Guest testing is disabled until its separate dashboard setup; no Elementor reimport is required for that update.
+
 ## Files to use
 
 | File | Install where | Purpose |

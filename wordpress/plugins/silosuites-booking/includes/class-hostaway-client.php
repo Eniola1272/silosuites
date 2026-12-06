@@ -2,7 +2,7 @@
 namespace SiloSuites\Booking;
 defined( 'ABSPATH' ) || exit;
 
-/** Server-only, read-only adapter. No reservation, guest or payment endpoints exist here. */
+/** Server-only Hostaway adapter; test reservation writes require the checkout service gates. */
 final class Hostaway_Client {
     private $account;
     private $secret;
@@ -180,7 +180,7 @@ final class Hostaway_Client {
 
         return $days;
     }
-    public function price_details( $listing_id, $starting_date, $ending_date, $number_of_guests, $retry = true ) {
+    public function price_details( $listing_id, $starting_date, $ending_date, $number_of_guests, $retry = true, $extras = [], $include_finance = false ) {
         if ( ! preg_match( '/^[0-9]{1,32}$/D', (string) $listing_id ) ) {
             return new \WP_Error( 'ssb_invalid_id', 'Invalid listing ID.' );
         }
@@ -194,12 +194,14 @@ final class Hostaway_Client {
         if ( is_wp_error( $token ) ) { return $token; }
 
         $url = 'https://api.hostaway.com/v1/listings/' . rawurlencode((string)$listing_id) . '/calendar/priceDetails';
-        $body = wp_json_encode( array(
+        $payload = array(
             'version'        => 2,
             'startingDate'   => (string) $starting_date,
             'endingDate'     => (string) $ending_date,
             'numberOfGuests' => $guests,
-        ) );
+        );
+        if ($extras) $payload['components']=$extras;
+        $body = wp_json_encode($payload);
 
         $response = wp_remote_post( $url, array(
             'timeout' => 20, 'redirection' => 0, 'sslverify' => true, 'limit_response_size' => 8388609,
@@ -209,7 +211,7 @@ final class Hostaway_Client {
 
         if ( ! is_wp_error( $response ) && 401 === wp_remote_retrieve_response_code( $response ) && $retry ) {
             delete_transient( $this->token_key );
-            return $this->price_details( $listing_id, $starting_date, $ending_date, $number_of_guests, false );
+            return $this->price_details( $listing_id, $starting_date, $ending_date, $number_of_guests, false, $extras, $include_finance );
         }
 
         $data = $this->response( $response );
@@ -230,6 +232,95 @@ final class Hostaway_Client {
             $components[]=$component;
         }
         if (abs(round($included,2)-round((float)$result['totalPrice'],2))>0.02) return new \WP_Error('ssb_price_mismatch','Hostaway total and price components do not reconcile. Please retry.');
-        return ['total_price'=>(float)$result['totalPrice'],'components'=>$components];
+        $answer=['total_price'=>(float)$result['totalPrice'],'components'=>$components];
+        if ($include_finance) {
+            $finance=[];
+            foreach ($result['components'] as $c) {
+                $row=[];
+                foreach (['type','name','title'] as $key) {
+                    if (!isset($c[$key]) || !is_string($c[$key]) || strlen($c[$key])>512) return new \WP_Error('ssb_finance_schema','The provider did not return a complete reservation price breakdown.');
+                    $row[$key]=$c[$key];
+                }
+                // Real calculator components may have a null alias; retain it rather than inventing one.
+                if(isset($c['alias'])&&(!is_string($c['alias'])||strlen($c['alias'])>512))return new \WP_Error('ssb_finance_schema','A reservation price alias could not be verified.');
+                $row['alias']=$c['alias']??null;
+                foreach (['value','total'] as $key) {
+                    if (!isset($c[$key]) || !is_numeric($c[$key]) || !is_finite((float)$c[$key])) return new \WP_Error('ssb_finance_schema','A reservation price value could not be verified.');
+                    $row[$key]=(float)$c[$key];
+                }
+                foreach (['isIncludedInTotalPrice','isOverriddenByUser','isMandatory','isDeleted','isQuantitySelectable'] as $key) {
+                    $flag=$c[$key]??0;
+                    if (!in_array($flag,[0,1,'0','1',true,false],true)) return new \WP_Error('ssb_finance_schema','A reservation price flag could not be verified.');
+                    $row[$key]=(int)$flag;
+                }
+                if (!empty($c['listingFeeSettingId'])) {
+                    $id=filter_var($c['listingFeeSettingId'],FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
+                    if (!$id) return new \WP_Error('ssb_finance_schema','An extra could not be matched to the provider.');
+                    $row['listingFeeSettingId']=$id;
+                }
+                if (isset($c['quantity'])) {
+                    $quantity=filter_var($c['quantity'],FILTER_VALIDATE_INT,['options'=>['min_range'=>0,'max_range'=>10000]]);
+                    if ($quantity===false) return new \WP_Error('ssb_finance_schema','An extra quantity could not be verified.');
+                    $row['quantity']=$quantity;
+                }
+                $finance[]=$row;
+            }
+            $answer['finance_components']=$finance;
+        }
+        return $answer;
+    }
+
+    /** Narrow checkout transport. Writes are never automatically retried after a timeout/401. */
+    private function checkout_call($method,$path,$payload=null) {
+        $allowed=($method==='GET' && (preg_match('~^/listingFeeSettings/[0-9]+$~D',$path) || preg_match('~^/reservations/[0-9]+$~D',$path) || strpos($path,'/reservations?')===0)) || ($method==='POST' && preg_match('~^/reservations\?provider=sswp-test-[a-f0-9]{32}$~D',$path));
+        if (!$allowed) return new \WP_Error('ssb_checkout_operation','Unsupported reservation operation.');
+        $token=$this->token();if(is_wp_error($token))return $token;
+        $args=['method'=>$method,'timeout'=>25,'redirection'=>0,'sslverify'=>true,'limit_response_size'=>8388609,'headers'=>['Authorization'=>'Bearer '.$token,'Accept'=>'application/json','Content-Type'=>'application/json']];
+        if($payload!==null)$args['body']=wp_json_encode($payload);
+        $data=$this->response(wp_remote_request('https://api.hostaway.com/v1'.$path,$args));
+        if(is_wp_error($data))return new \WP_Error('ssb_reservation_unverified','The Hostaway result could not be verified. The same booking will be reconciled; do not submit another reservation.');
+        return $data['result']??new \WP_Error('ssb_reservation_schema','Hostaway did not return a verified result.');
+    }
+    public function listing_fees($id) {
+        if(!preg_match('/^[0-9]+$/D',(string)$id))return new \WP_Error('ssb_listing_id','Invalid suite.');
+        $rows=$this->checkout_call('GET','/listingFeeSettings/'.$id);
+        if(is_wp_error($rows))return $rows;
+        if(!is_array($rows)||array_values($rows)!==$rows||count($rows)>100)return new \WP_Error('ssb_fees','The provider extra catalogue could not be verified.');
+        $safe=[];
+        foreach($rows as $r){
+            if(!is_array($r)||!ctype_digit((string)($r['id']??''))||!is_string($r['feeType']??null)||!is_numeric($r['amount']??null)||!is_finite((float)$r['amount'])||!in_array($r['amountType']??'', ['flat','percent'],true))return new \WP_Error('ssb_fees','An extra could not be verified.');
+            $safe[]=['id'=>(int)$r['id'],'name'=>$r['feeType'],'title'=>sanitize_text_field($r['feeTitle']??$r['feeType']),'amount'=>(float)$r['amount'],'amount_type'=>$r['amountType'],'applied_per'=>sanitize_key($r['feeAppliedPer']??''),'mandatory'=>!empty($r['isMandatory']),'quantity_selectable'=>!empty($r['isQuantitySelectable'])];
+        }
+        return $safe;
+    }
+    public function create_checkout_test($reference,$payload) {
+        if(!function_exists(__NAMESPACE__.'\\checkout_test_enabled')||!checkout_test_enabled()||!preg_match('/^sswp-test-[a-f0-9]{32}$/D',$reference))return new \WP_Error('ssb_checkout_disabled','Real test reservations are disabled.');
+        $settings=checkout_settings();$p=(new Availability_Service($this))->property($settings['property']??'');
+        if(is_wp_error($p)||($payload['listingMapId']??null)!==(int)$p['id']||($payload['arrivalDate']??'')!==$settings['check_in']||($payload['departureDate']??'')!==$settings['check_out']||($payload['isPaid']??null)!==0||($payload['channelId']??null)!==2000||($payload['status']??'')!=='new')return new \WP_Error('ssb_checkout_fixture','The reservation is outside the configured test window.');
+        $allowed=['channelId','listingMapId','guestName','guestFirstName','guestLastName','guestEmail','phone','numberOfGuests','arrivalDate','departureDate','totalPrice','currency','isPaid','status','hostNote','financeField'];
+        if(array_diff(array_keys($payload),$allowed))return new \WP_Error('ssb_checkout_payload','Unsupported reservation fields.');
+        // Never pass card details, payment-method IDs, validatePaymentMethod or forceOverbooking.
+        return $this->checkout_call('POST','/reservations?provider='.$reference,$payload);
+    }
+    public function checkout_reservation($id) {
+        if(!preg_match('/^[0-9]+$/D',(string)$id))return new \WP_Error('ssb_reservation_id','Invalid reservation reference.');
+        return $this->checkout_call('GET','/reservations/'.$id);
+    }
+    public function unused_test_contact($email){
+        if(!is_string($email)||!is_email($email))return new \WP_Error('ssb_test_contact','Use a valid new test email alias.');
+        $rows=$this->checkout_call('GET','/reservations?'.http_build_query(['guestEmail'=>$email,'limit'=>1]));
+        if(is_wp_error($rows))return $rows;
+        if(!is_array($rows)||array_values($rows)!==$rows)return new \WP_Error('ssb_test_contact','The new test contact could not be verified.');
+        return count($rows)===0?true:new \WP_Error('ssb_test_contact_used','Use a new test email alias you control that has never been used for a Hostaway reservation. This avoids reusing an existing guest payment profile.');
+    }
+    public function find_checkout_test($reference,$listing,$arrival,$departure) {
+        if(!preg_match('/^sswp-test-[a-f0-9]{32}$/D',$reference)||!ctype_digit((string)$listing))return new \WP_Error('ssb_reservation_reference','Invalid test reference.');
+        $query=http_build_query(['listingId'=>$listing,'channelId'=>2000,'arrivalStartDate'=>$arrival,'arrivalEndDate'=>$arrival,'departureStartDate'=>$departure,'departureEndDate'=>$departure,'limit'=>100]);
+        $rows=$this->checkout_call('GET','/reservations?'.$query);
+        if(is_wp_error($rows))return $rows;
+        if(!is_array($rows)||array_values($rows)!==$rows||count($rows)>=100)return new \WP_Error('ssb_reservation_reconcile','Reservation reconciliation needs administrator review.');
+        $matches=array_values(array_filter($rows,function($r)use($reference){return is_array($r)&&($r['source']??'')===$reference;}));
+        if(count($matches)>1)return new \WP_Error('ssb_reservation_duplicate','Multiple matching test reservations require administrator review.');
+        return $matches[0]??null;
     }
 }

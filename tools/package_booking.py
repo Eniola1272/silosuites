@@ -15,6 +15,8 @@ for name in required:
  assert p.is_file() and not p.is_symlink(), 'Missing required runtime file: '+name
 for name in ['includes/class-stripe-test-client.php','includes/stripe-test.php','assets/stripe-test.js','assets/stripe-test.css']:
  assert (PLUGIN/name).is_file() and not (PLUGIN/name).is_symlink(), 'Missing payment-test runtime file: '+name
+for name in ['includes/class-checkout-store.php','includes/class-checkout-stripe.php','includes/class-checkout-service.php','includes/guest-checkout.php','assets/guest-checkout.js','assets/guest-checkout.css','assets/checkout-admin.js']:
+ assert (PLUGIN/name).is_file() and not (PLUGIN/name).is_symlink(), 'Missing guest-checkout runtime file: '+name
 for name in ['reviews.js','reviews.css']:
  assert (PLUGIN/'assets'/name).read_bytes()==(ROOT/'prototype/assets'/('booking-'+name)).read_bytes(), 'Preview/release review asset mismatch: '+name
 assert (PLUGIN/'data/starting-rates.json').read_bytes()==(ROOT/'shared/client-starting-rates.json').read_bytes(), 'Published card-rate default mismatch'
