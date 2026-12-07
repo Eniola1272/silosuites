@@ -81,3 +81,11 @@
 .ssb-select-list .ssb-select-option:hover,.ssb-select-list .ssb-select-option[aria-selected=true]{background:#355330;color:#fff}
 .ssb-select-list .ssb-select-option[data-selected=true]::after{content:'';position:absolute;right:16px;width:6px;height:12px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
 @media(forced-colors:active){.ssb-select-list{background:Canvas;color:CanvasText;border:1px solid CanvasText;box-shadow:none}.ssb-select-list .ssb-select-option{color:CanvasText}.ssb-select-list .ssb-select-option:hover,.ssb-select-list .ssb-select-option[aria-selected=true]{background:Highlight;color:HighlightText}.ssb-app .ssb-guest-field:focus-within,.ssb-dialog .ssb-guest-field:focus-within{outline:2px solid Highlight;outline-offset:2px}.ssb-select-list .ssb-select-option[data-selected=true]{border:1px solid CanvasText}}
+
+/* A useful starting state for the suites results page, before the first search. */
+.ssb-app .ssb-search-placeholder{margin:28px 0;padding:52px 24px;min-height:240px;border:1px solid var(--rule);border-radius:12px;background:#fff;text-align:center}
+.ssb-app .ssb-search-placeholder[hidden]{display:none}
+.ssb-app .ssb-search-placeholder>svg{display:block;width:48px;height:48px;margin:0 auto 20px;fill:none;stroke:#81ad7b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ssb-app .ssb-search-placeholder>h3{font-size:26px;line-height:1.35;margin:0 0 10px}
+.ssb-app .ssb-search-placeholder>p{font-size:16px;line-height:1.6;color:#595d54;margin:0}
+@media(max-width:600px){.ssb-app .ssb-search-placeholder{margin-block:22px;padding:36px 20px;min-height:220px}.ssb-app .ssb-search-placeholder>h3{font-size:23px}}
