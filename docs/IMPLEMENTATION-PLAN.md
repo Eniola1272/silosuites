@@ -1,3 +1,5 @@
+Homepage-card exception — 7 December 2026: at the user’s request, Booking 0.5.5 reuses Explore other properties styling for the existing homepage property-card area through the dynamic All stay cards widget/shortcode. Preserve the rest of the original homepage; show all five published individual properties. No new importer/template delivery or payment/Hostaway adapter change.
+
 Search initial-state update — 7 December 2026: Booking 0.5.4 shows a search icon and initial prompt below the suite results form until searching begins. Loading/results/empty/error states and homepage search-only scope are preserved; invalid date labels fall back safely. This is a local plugin package, not a remote deployment or a change to Hostaway/payment behavior.
 
 Dropdown update — 7 December 2026: Booking 0.5.2 adds olive/white guest menus to property forms, search and date dialogs while preserving native field values, provider quote change events and phone-drawer behavior. The search guest count also carries into the calendar before form submission. This is a local package update, not a staging installation or payment/synchronization acceptance.

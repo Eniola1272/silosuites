@@ -2,6 +2,7 @@
 
 ## Current client direction — 16 November 2026
 
+- 7 December homepage exception: update only the existing property-card area to match the Explore other properties cards, using the dynamic All stay cards widget/shortcode. Show all five published individual properties; preserve the rest of the homepage.
 - 7 December: booking guest dropdown menus use client olive #81ad7b with white options; closed fields remain white. Theme property/search/date-dialog controls consistently while preserving native values, capacity/quote changes, keyboard selection and mobile-drawer behavior.
 
 - 26 November HTML review: show ten sourced amenities with individual outline icons, fuller sleeping cards with image labels and existing client text, a framed booking form with calendar/guest icons, a phone booking launcher/drawer preserving the same form, and a full-screen photo viewer with thumbnail strip and circular previous/next controls. Use the supplied DI screenshots for layout only. Keep white surfaces. Native Elementor/plugin migration follows design review; do not imply the HTML revision is already installed.

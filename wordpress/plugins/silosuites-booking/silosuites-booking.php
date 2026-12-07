@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Silo Suites Booking
  * Description: Hostaway availability and quotes with an opt-in private staging guest test checkout.
- * Version: 0.5.4
+ * Version: 0.5.5
  * Requires at least: 6.8
  * Requires PHP: 7.4
  * Author: Homlay
@@ -11,7 +11,7 @@
  */
 namespace SiloSuites\Booking;
 defined( 'ABSPATH' ) || exit;
-const VERSION = '0.5.4';
+const VERSION = '0.5.5';
 
 require_once __DIR__ . '/includes/class-hostaway-client.php';
 require_once __DIR__ . '/includes/class-availability-service.php';

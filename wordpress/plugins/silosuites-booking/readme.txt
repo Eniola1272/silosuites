@@ -2,7 +2,7 @@
 Contributors: homlay
 Requires at least: 6.8
 Requires PHP: 7.4
-Stable tag: 0.5.4
+Stable tag: 0.5.5
 License: GPLv2 or later
 
 Server-side Hostaway live availability search, property mapping and quote calculation.
@@ -29,6 +29,9 @@ Only an administrator with a valid REST session nonce can start, inspect, cancel
 Deactivate to stop the checkout and diagnostics. When guest testing is enabled, a one-minute reconciliation job is registered. Deactivation clears the plugin's recurring/single reconciliation hooks and preserves private order/settings records for investigation. Do not delete unresolved orders, night locks or server token caches as an attempted recovery. Define a retention/export/deletion procedure before production use; completed test orders are not automatically deleted.
 
 == Changelog ==
+= 0.5.5 =
+Reuse the Explore other properties card design for All stay cards / silosuites_properties: white rounded cards, fixed landscape photos, Book Direct badges, client rates, olive availability buttons and outlined View suite links. Keep all published individual suites and use the existing section width with three/two/one responsive columns. No changes to Hostaway, checkout or marketing page content.
+
 = 0.5.4 =
 Keep the initial search prompt usable when a URL contains an invalid date: render Choose a date instead of throwing during label formatting. Includes the 0.5.3 search placeholder and 0.5.2 themed guest dropdowns.
 

@@ -132,7 +132,7 @@ function init(root){if(root.dataset.ssbBound)return;root.dataset.ssbBound='1';le
   function render(selected){const others=config.properties.filter(p=>p.slug!==config.property).slice(0,3).map(p=>({...p,url:carryDates(p.url,selected)}));
   root.classList.add('ssb-related');root.innerHTML=`<header class="ssb-related-heading"><h2>Explore other properties</h2><a href="${esc(carryDates(config.suites||'/our-silo-suites/',selected))}">View all properties →</a></header><div class="ssb-grid">${others.map(card).join('')}</div>`;root._ssbState={...selected};}render(state);document.addEventListener('ssb:dates',event=>render(event.detail));return;
  }
- if(config.type==='properties'){root.innerHTML=`<div class="ssb-grid">${config.properties.map(card).join('')}</div>`;return;}
+ if(config.type==='properties'){root.classList.add('ssb-related','ssb-property-collection');root.innerHTML=`<div class="ssb-grid">${config.properties.map(card).join('')}</div>`;return;}
  if(config.type==='booking'){
   const p=config.properties.find(p=>p.slug===config.property);if(!p){root.innerHTML='<p>Choose a connected property.</p>';return;}
   state.guests=Math.max(1,Math.min(p.capacity||5,Number.isInteger(state.guests)?state.guests:2));let quote=null,seq=0,controller;
