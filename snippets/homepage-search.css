@@ -1,0 +1,227 @@
+/* Silo Suites homepage search — paste into site CSS, without <style> tags.
+   Matches the supplied .ss-design.ss-search-block HTML and its date-picker script.
+   The script moves the dialog to <body>, so its styles are scoped separately. */
+
+.ss-design.ss-search-block,
+dialog.ss-date-dialog#ss-date-dialog {
+  --ss-search-olive: #81ad7b;
+  --ss-search-dark: #355330;
+  --ss-search-ink: #181a16;
+  --ss-search-rule: #d8d8cc;
+  --ss-search-font: Figtree, "Silo Figtree", Arial, sans-serif;
+  --ss-search-heading: "Playfair Display", "Silo Playfair", Georgia, serif;
+  box-sizing: border-box;
+  font-family: var(--ss-search-font);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.ss-design.ss-search-block *,
+dialog.ss-date-dialog#ss-date-dialog * { box-sizing: border-box; }
+
+.ss-design.ss-search-block { width: 100%; color: var(--ss-search-ink); }
+.ss-design.ss-search-block .ss-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: 12px;
+  align-items: stretch;
+  width: 100%;
+  margin: 0;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid var(--ss-search-rule);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.ss-design.ss-search-block .ss-search-date,
+.ss-design.ss-search-block .ss-search-guests {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 88px;
+  width: 100%;
+  margin: 0;
+  padding: 16px 42px 16px 16px;
+  border: 1px solid #abb6a5;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ss-search-ink);
+  font: inherit;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+  box-shadow: none;
+}
+
+.ss-design.ss-search-block .ss-search-date { cursor: pointer; }
+.ss-design.ss-search-block .ss-eyebrow,
+dialog.ss-date-dialog#ss-date-dialog .ss-eyebrow {
+  display: block;
+  margin: 0;
+  font: 500 12px/1.4 var(--ss-search-font);
+  letter-spacing: .035em;
+  text-transform: uppercase;
+  color: inherit;
+}
+.ss-design.ss-search-block .ss-date-val { font: 400 17px/1.5 var(--ss-search-font); }
+.ss-design.ss-search-block .ss-field-arrow {
+  position: absolute;
+  right: 18px;
+  bottom: 25px;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  font-size: 0;
+  pointer-events: none;
+}
+.ss-design.ss-search-block .ss-search-guests { padding-right: 14px; }
+.ss-design.ss-search-block .ss-search-guests select {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 32px;
+  height: auto;
+  margin: 0;
+  padding: 0 30px 0 0;
+  border: 0;
+  border-radius: 0;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23181a16' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: 20px;
+  color: var(--ss-search-ink);
+  font: 400 17px/1.5 var(--ss-search-font);
+  box-shadow: none;
+  cursor: pointer;
+}
+.ss-design.ss-search-block .ss-search-guests select option { background: #81ad7b; color: #fff; }
+.ss-design.ss-search-block .ss-search-submit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 88px;
+  margin: 0;
+  padding: 18px 22px;
+  border: 1px solid var(--ss-search-olive);
+  border-radius: 6px;
+  background: var(--ss-search-olive);
+  color: #fff;
+  font: 600 17px/1.4 var(--ss-search-font);
+  text-transform: none;
+  letter-spacing: normal;
+  text-decoration: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+.ss-design.ss-search-block .ss-search-submit:hover { background: var(--ss-search-dark); border-color: var(--ss-search-dark); color: #fff; }
+.ss-design.ss-search-block .ss-search-submit > span { flex-shrink: 0; font-size: 25px; line-height: 1; color: inherit; }
+.ss-design.ss-search-block .ss-search-date:focus-visible,
+.ss-design.ss-search-block .ss-search-submit:focus-visible,
+.ss-design.ss-search-block .ss-search-note a:focus-visible { outline: 2px solid var(--ss-search-dark); outline-offset: 3px; }
+.ss-design.ss-search-block .ss-search-guests:focus-within { outline: 2px solid var(--ss-search-olive); outline-offset: 2px; }
+.ss-design.ss-search-block .ss-search-guests select:focus { outline: none; box-shadow: none; }
+.ss-design.ss-search-block .ss-search-error { margin: 10px 0 0; color: #82382a; font: 400 15px/1.5 var(--ss-search-font); }
+.ss-design.ss-search-block .ss-search-error:empty { display: none; }
+.ss-design.ss-search-block .ss-search-note { margin: 14px 0 0; color: #595d54; font: 400 14px/1.6 var(--ss-search-font); }
+.ss-design.ss-search-block .ss-search-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Date popup — independent of the homepage wrapper after the script moves it. */
+dialog.ss-date-dialog#ss-date-dialog {
+  width: min(960px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ss-search-olive);
+  color: #fff;
+  box-shadow: 0 24px 80px #0003;
+  overflow: auto;
+}
+dialog.ss-date-dialog#ss-date-dialog::backdrop { background: #181a1699; backdrop-filter: blur(3px); }
+dialog.ss-date-dialog#ss-date-dialog button {
+  appearance: none;
+  margin: 0;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #ffffff80;
+  border-radius: 5px;
+  background: transparent;
+  color: #fff;
+  font: 400 16px/1.4 var(--ss-search-font);
+  text-transform: none;
+  letter-spacing: normal;
+  box-shadow: none;
+  cursor: pointer;
+}
+dialog.ss-date-dialog#ss-date-dialog button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+dialog.ss-date-dialog#ss-date-dialog .ss-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 30px; border-bottom: 1px solid #ffffff66; }
+dialog.ss-date-dialog#ss-date-dialog h2 { margin: 8px 0 0; color: #fff; font: 600 36px/1.15 var(--ss-search-heading); font-style: normal; letter-spacing: -.025em; }
+dialog.ss-date-dialog#ss-date-dialog h3 { margin: 0 0 20px; color: #fff; font: 600 23px/1.3 var(--ss-search-heading); font-style: normal; text-align: center; }
+dialog.ss-date-dialog#ss-date-dialog .ss-close-btn { width: 44px; min-width: 44px; padding: 0; font-size: 28px; }
+dialog.ss-date-dialog#ss-date-dialog .ss-date-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 24px 30px; }
+dialog.ss-date-dialog#ss-date-dialog .ss-date-summary button { padding: 14px 16px; text-align: left; }
+dialog.ss-date-dialog#ss-date-dialog .ss-date-summary button > span:last-child { display: block; margin-top: 6px; font-size: 18px; }
+dialog.ss-date-dialog#ss-date-dialog .ss-date-summary button.active { background: #ffffff26; border-color: #fff; }
+dialog.ss-date-dialog#ss-date-dialog .ss-cal-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 30px 22px; }
+dialog.ss-date-dialog#ss-date-dialog .ss-cal-nav button { width: 44px; flex: 0 0 44px; padding: 0; font-size: 24px; }
+dialog.ss-date-dialog#ss-date-dialog .ss-cal-nav p { margin: 0; color: #fff; font-size: 15px; text-align: center; }
+dialog.ss-date-dialog#ss-date-dialog .ss-cal-months { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 0 30px 28px; }
+dialog.ss-date-dialog#ss-date-dialog .ss-cal-month { min-width: 0; }
+dialog.ss-date-dialog#ss-date-dialog .ss-weekdays,
+dialog.ss-date-dialog#ss-date-dialog .ss-day-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+dialog.ss-date-dialog#ss-date-dialog .ss-weekdays span { padding: 0 0 12px; font-size: 12px; text-align: center; }
+dialog.ss-date-dialog#ss-date-dialog .ss-cal-day { width: 100%; min-height: 44px; padding: 0; border: 0; border-radius: 0; }
+dialog.ss-date-dialog#ss-date-dialog .ss-cal-day:hover:not(:disabled) { background: #ffffff26; }
+dialog.ss-date-dialog#ss-date-dialog .ss-cal-day.today { text-decoration: underline; text-underline-offset: 4px; }
+dialog.ss-date-dialog#ss-date-dialog .ss-cal-day.in-range { background: #ffffff33; }
+dialog.ss-date-dialog#ss-date-dialog .ss-cal-day.selected { background: var(--ss-search-dark); color: #fff; }
+dialog.ss-date-dialog#ss-date-dialog .ss-cal-day:disabled { color: #ffffff80; text-decoration: line-through; cursor: default; }
+dialog.ss-date-dialog#ss-date-dialog .ss-cal-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 30px; border-top: 1px solid #ffffff66; }
+dialog.ss-date-dialog#ss-date-dialog .ss-cal-footer p { margin: 0; color: #fff; font-size: 15px; }
+dialog.ss-date-dialog#ss-date-dialog .ss-apply-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 48px; padding: 14px 20px; background: var(--ss-search-dark); border-color: var(--ss-search-dark); color: #fff; font-weight: 600; }
+dialog.ss-date-dialog#ss-date-dialog .ss-apply-btn:disabled { opacity: .5; cursor: default; }
+
+@media (max-width: 900px) {
+  .ss-design.ss-search-block .ss-search { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .ss-design.ss-search-block .ss-search { gap: 10px; padding: 10px; }
+  .ss-design.ss-search-block .ss-search-date,
+  .ss-design.ss-search-block .ss-search-guests { padding: 14px 30px 14px 12px; }
+  .ss-design.ss-search-block .ss-search-guests { padding-right: 12px; }
+  .ss-design.ss-search-block .ss-date-val,
+  .ss-design.ss-search-block .ss-search-guests select { font-size: 16px; }
+  .ss-design.ss-search-block .ss-field-arrow { right: 14px; }
+  .ss-design.ss-search-block .ss-search-submit { padding: 14px; font-size: 16px; }
+  dialog.ss-date-dialog#ss-date-dialog { width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; }
+  dialog.ss-date-dialog#ss-date-dialog .ss-dialog-header { padding: 22px 20px; }
+  dialog.ss-date-dialog#ss-date-dialog h2 { font-size: 29px; }
+  dialog.ss-date-dialog#ss-date-dialog .ss-date-summary { padding: 20px; gap: 10px; }
+  dialog.ss-date-dialog#ss-date-dialog .ss-date-summary button { padding: 12px; }
+  dialog.ss-date-dialog#ss-date-dialog .ss-cal-nav { padding-inline: 20px; }
+  dialog.ss-date-dialog#ss-date-dialog .ss-cal-months { grid-template-columns: 1fr; padding: 0 20px 24px; }
+  dialog.ss-date-dialog#ss-date-dialog .ss-cal-month + .ss-cal-month { display: none; }
+  dialog.ss-date-dialog#ss-date-dialog .ss-cal-day { min-height: 46px; }
+  dialog.ss-date-dialog#ss-date-dialog .ss-cal-footer { flex-direction: column; align-items: stretch; padding: 20px; }
+}
+@media (max-width: 360px) {
+  .ss-design.ss-search-block .ss-search { grid-template-columns: 1fr; }
+}
+@media (forced-colors: active) {
+  .ss-design.ss-search-block .ss-search-guests select { appearance: auto; background-image: none; }
+  dialog.ss-date-dialog#ss-date-dialog .ss-cal-day.selected { border: 2px solid ButtonText; }
+  dialog.ss-date-dialog#ss-date-dialog .ss-cal-day.in-range { text-decoration: underline; }
+}
