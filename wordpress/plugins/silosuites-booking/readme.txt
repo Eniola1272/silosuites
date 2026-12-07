@@ -2,7 +2,7 @@
 Contributors: homlay
 Requires at least: 6.8
 Requires PHP: 7.4
-Stable tag: 0.5.1
+Stable tag: 0.5.2
 License: GPLv2 or later
 
 Server-side Hostaway live availability search, property mapping and quote calculation.
@@ -29,6 +29,9 @@ Only an administrator with a valid REST session nonce can start, inspect, cancel
 Deactivate to stop the checkout and diagnostics. When guest testing is enabled, a one-minute reconciliation job is registered. Deactivation clears the plugin's recurring/single reconciliation hooks and preserves private order/settings records for investigation. Do not delete unresolved orders, night locks or server token caches as an attempted recovery. Define a retention/export/deletion procedure before production use; completed test orders are not automatically deleted.
 
 == Changelog ==
+= 0.5.2 =
+Theme property, search and availability guest dropdowns with client olive #81ad7b and white text. Preserve native form values and booking change events, keyboard navigation, Escape/Tab behavior and mobile/dialog placement. Remove the nested browser field border; keep page fields white and carry the search guest selection into the calendar. No payment, reservation or Hostaway adapter change.
+
 = 0.5.1 =
 Keep property-panel guidance accurate when guest testing is enabled. Prevent advancing from a failed extra reprice, display the checkout reference for recovery, and clear the used email alias when starting another test.
 

@@ -16,6 +16,64 @@ function quoteHTML(q){return `<div class="ssb-quote">${q.components.filter(c=>c.
 function carryDates(url,state){const target=new URL(safeURL(url),location.href);if(valid(state))Object.entries(request(state)).forEach(([k,v])=>target.searchParams.set(k,v));return target.href;}
 function startingRate(p){const r=p.starting_rate;if(!r||r.currency!=='USD'||!Number.isInteger(r.amount_minor)||r.amount_minor<=0||r.amount_minor>100000000)return '';return '<p class="ssb-starting-rate">Rates from '+esc(new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:r.amount_minor%100?2:0,maximumFractionDigits:2}).format(r.amount_minor/100))+'</p>'; }
 function card(p){return `<article class="ssb-card">${p.image?`<a class="ssb-card-image" href="${esc(safeURL(p.url))}"><img src="${esc(safeURL(p.image))}" alt="${esc(p.name)}" loading="lazy"><span class="ssb-card-label">Book Direct</span></a>`:''}<h3>${esc(p.name)}</h3><p>${p.capacity?`Up to ${esc(p.capacity)} ${Number(p.capacity)===1?'guest':'guests'} · ${esc(p.bedrooms)} ${Number(p.bedrooms)===1?'bedroom':'bedrooms'} · ${esc(p.beds)} ${Number(p.beds)===1?'bed':'beds'}`:esc(p.reason)}</p><p>${esc(p.description)}</p>${startingRate(p)}<div data-ssb-card-quote="${esc(p.slug)}"></div><button type="button" data-ssb-book="${esc(p.slug)}" ${p.connected?'':'disabled'}>Check availability ↗</button><a class="ssb-view" href="${esc(safeURL(p.url))}">View suite →</a></article>`;}
+// Keep the native field for FormData and booking listeners; theme its visible UI.
+// The list is portalled into the current dialog (or body) to escape sticky-panel clipping.
+let openGuestSelect=null,guestSelectId=0;
+function guestSelect(select){
+ const field=document.createElement('div'),old=select.parentElement;
+ field.className=(old.className+' ssb-guest-field').trim();old.replaceWith(field);field.append(...old.childNodes);
+ const wrap=document.createElement('span'),button=document.createElement('button'),value=document.createElement('span'),chevron=document.createElementNS('http://www.w3.org/2000/svg','svg'),path=document.createElementNS('http://www.w3.org/2000/svg','path'),list=document.createElement('div');
+ wrap.className='ssb-select';button.type='button';button.className='ssb-select-trigger';button.setAttribute('role','combobox');button.setAttribute('aria-label',select.getAttribute('aria-label')||'Number of guests');button.setAttribute('aria-haspopup','listbox');button.setAttribute('aria-expanded','false');
+ list.id='ssb-guests-'+(++guestSelectId);list.className='ssb-select-list';list.setAttribute('role','listbox');list.setAttribute('aria-label',button.getAttribute('aria-label'));button.setAttribute('aria-controls',list.id);
+ chevron.setAttribute('viewBox','0 0 24 24');chevron.setAttribute('aria-hidden','true');path.setAttribute('d','m6 9 6 6 6-6');chevron.append(path);button.append(value,chevron);select.after(wrap);wrap.append(button);select.hidden=true;select.classList.add('ssb-native-guests');
+ let active=0,typed='',typedAt=0;
+ const options=()=>[...select.options].filter(o=>!o.disabled&&!o.hidden);
+ function sync(){value.textContent=select.selectedOptions[0]?.textContent||'';button.disabled=select.disabled;}
+ function paint(){const rows=[...list.children];rows.forEach((row,i)=>{row.setAttribute('aria-selected',String(i===active));row.dataset.selected=String(row.dataset.value===select.value)});const row=rows[active];if(row){button.setAttribute('aria-activedescendant',row.id);if(row.offsetTop<list.scrollTop)list.scrollTop=row.offsetTop;else if(row.offsetTop+row.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=row.offsetTop+row.offsetHeight-list.clientHeight;}}
+ function position(){
+  if(openGuestSelect!==control)return;
+  if(!button.isConnected||!button.getClientRects().length){close(false);return;}
+  const r=field.getBoundingClientRect(),v=window.visualViewport,leftEdge=v?.offsetLeft||0,topEdge=v?.offsetTop||0,w=v?.width||innerWidth,h=v?.height||innerHeight,gap=6,pad=12;
+  if(r.bottom<=topEdge||r.top>=topEdge+h){close(false);return;}
+  for(let parent=field.parentElement;parent&&parent!==document.body;parent=parent.parentElement){if(/auto|scroll|hidden|clip/.test(getComputedStyle(parent).overflowY)){const clip=parent.getBoundingClientRect();if(r.bottom<=clip.top||r.top>=clip.bottom){close(false);return;}}}
+  const width=Math.min(Math.max(r.width,160),w-pad*2),below=topEdge+h-r.bottom-gap-pad,above=r.top-topEdge-gap-pad,desired=Math.min(280,options().length*44+12),up=below<desired&&above>below,height=Math.max(44,Math.min(desired,up?above:below));
+  list.style.width=width+'px';list.style.maxHeight=height+'px';list.style.left=Math.max(leftEdge+pad,Math.min(r.left,leftEdge+w-width-pad))+'px';list.style.top=(up?Math.max(topEdge+pad,r.top-gap-height):Math.max(topEdge+pad,r.bottom+gap))+'px';
+ }
+ function close(commit=false){
+  if(openGuestSelect!==control)return;
+  const chosen=options()[active],changed=commit&&chosen&&select.value!==chosen.value;
+  openGuestSelect=null;button.setAttribute('aria-expanded','false');button.removeAttribute('aria-activedescendant');list.remove();typed='';
+  if(changed){select.value=chosen.value;sync();select.dispatchEvent(new Event('input',{bubbles:true}));select.dispatchEvent(new Event('change',{bubbles:true}));}else sync();
+ }
+ function open(){
+  sync();if(button.disabled||!options().length)return;
+  openGuestSelect?.close(false);openGuestSelect=control;typed='';active=Math.max(0,options().findIndex(o=>o.value===select.value));list.replaceChildren();
+  options().forEach((o,i)=>{const row=document.createElement('div');row.id=list.id+'-'+i;row.setAttribute('role','option');row.className='ssb-select-option';row.dataset.value=o.value;row.textContent=o.textContent;row.addEventListener('click',()=>{active=i;close(true);button.focus({preventScroll:true})});list.append(row)});
+  list.style.fontFamily=getComputedStyle(button).fontFamily;(button.closest('dialog[open]')||document.body).append(list);button.setAttribute('aria-expanded','true');position();paint();
+ }
+ const control={button,list,close,position,sync};
+ // Retain combobox focus while choosing an option, including inside native dialogs.
+ list.addEventListener('mousedown',event=>event.preventDefault());
+ button.addEventListener('click',()=>openGuestSelect===control?close(false):open());
+ button.addEventListener('keydown',event=>{
+  if(event.ctrlKey||event.metaKey)return;const key=event.key,isOpen=openGuestSelect===control;
+  if(key==='Escape'&&isOpen){event.preventDefault();event.stopPropagation();close(false);return;}
+  if(key==='Tab'){if(isOpen)close(true);return;}
+  if(key==='Enter'||key===' '){event.preventDefault();isOpen?close(true):open();return;}
+  if(['ArrowDown','ArrowUp','Home','End','PageDown','PageUp'].includes(key)){
+   event.preventDefault();if(!isOpen)open();if(openGuestSelect!==control)return;
+   if(key==='ArrowUp'&&event.altKey){close(true);return;}
+   const last=options().length-1;
+   if(key==='Home')active=0;else if(key==='End')active=last;else if(isOpen)active=Math.max(0,Math.min(last,active+({ArrowDown:1,ArrowUp:-1,PageDown:10,PageUp:-10}[key])));paint();return;
+  }
+  if(key.length===1&&!event.altKey){event.preventDefault();if(!isOpen)open();if(openGuestSelect!==control)return;const now=Date.now(),letter=key.toLowerCase();typed=now-typedAt>700?'':typed;typedAt=now;typed+=letter;const repeated=[...typed].every(c=>c===letter),needle=repeated?letter:typed,rows=options();for(let i=1;i<=rows.length;i++){const next=(active+i)%rows.length;if(rows[next].textContent.trim().toLowerCase().startsWith(needle)){active=next;break}}paint();}
+ });
+ select.addEventListener('change',sync);select.form?.addEventListener('reset',()=>queueMicrotask(sync));sync();return control;
+}
+document.addEventListener('pointerdown',event=>{const c=openGuestSelect;if(c&&!c.button.contains(event.target)&&!c.list.contains(event.target))c.close(true);});
+document.addEventListener('focusin',event=>{const c=openGuestSelect;if(c&&!c.button.contains(event.target)&&!c.list.contains(event.target))c.close(true);});
+document.addEventListener('scroll',()=>openGuestSelect?.position(),true);window.addEventListener('resize',()=>openGuestSelect?.position());
+window.visualViewport?.addEventListener('resize',()=>openGuestSelect?.position());window.visualViewport?.addEventListener('scroll',()=>openGuestSelect?.position());
 let liveDialog=null;
 function openBooking(config,property,initial=queryState(),onSearch=null,trigger=document.activeElement,options={}){
  if(liveDialog?.open)return;
@@ -24,7 +82,7 @@ function openBooking(config,property,initial=queryState(),onSearch=null,trigger=
  let calendarController,quoteController;
  if(!valid(state)){state.in='';state.out=''}
  d.innerHTML=`<header><div><p class="ssb-kicker">${p?'Live availability':'Find your stay'}</p><h2 id="ssb-dialog-title">${esc(p?.name||'Choose your dates')}</h2></div><button type="button" data-close aria-label="Close availability">×</button></header><div class="ssb-dialog-layout"><div class="ssb-calendar"><div class="ssb-month-nav"><button data-month="-1" aria-label="Previous month">←</button><p data-instruction></p><button data-month="1" aria-label="Next month">→</button></div><p role="status" data-calendar-status></p><div class="ssb-months"></div><button class="ssb-text" data-retry hidden>Retry availability</button><p class="ssb-note">${p?'Unavailable nights are crossed out.':'Search all suites together after choosing your dates.'}</p></div><aside><div class="ssb-dates"><button data-pick="in"><small>Arrival</small><span data-in></span></button><button data-pick="out"><small>Departure</small><span data-out></span></button></div><label>Guests<select data-guests aria-label="Number of guests">${Array.from({length:p?.capacity||5},(_,i)=>`<option value="${i+1}">${i+1} ${i?'guests':'guest'}</option>`).join('')}</select></label><p role="status" data-quote-status></p><div data-quote></div><button data-continue disabled>${p?'Continue to checkout ↗':'Find available suites ↗'}</button><p class="ssb-note">No payment or reservation is made at this step.</p></aside></div>`;
- document.body.append(d);liveDialog=d;const $=s=>d.querySelector(s);$('[data-guests]').value=state.guests;
+ document.body.append(d);liveDialog=d;const $=s=>d.querySelector(s);$('[data-guests]').value=state.guests;const guests=guestSelect($('[data-guests]'));
  const nightOpen=s=>!p||days[s]?.available;
  const rangeOpen=(start,end)=>{for(let day=start;day<end;day=add(day,1))if(!nightOpen(day))return false;return true;};
  function draw(){
@@ -66,7 +124,7 @@ function openBooking(config,property,initial=queryState(),onSearch=null,trigger=
  $('[data-guests]').addEventListener('change',e=>{state.guests=Number(e.target.value);loadQuote()});
  $('[data-continue]').addEventListener('click',()=>{if(p){if(!quote)return;const url=new URL(config.checkout,location.href);Object.entries({property:p.slug,...request(state)}).forEach(([k,v])=>url.searchParams.set(k,v));location.href=url.href}else if(valid(state)){onSearch?.({...state});d.close()}});
  d.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const controls=[...d.querySelectorAll('button:not(:disabled),select,a[href]')].filter(x=>x.getClientRects().length),first=controls[0],last=controls.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
- d.addEventListener('close',()=>{calendarController?.abort();quoteController?.abort();++calendarSeq;++quoteSeq;d.remove();liveDialog=null;document.body.classList.remove('ssb-modal-open');trigger?.focus({preventScroll:true})});
+ d.addEventListener('close',()=>{guests.close(false);calendarController?.abort();quoteController?.abort();++calendarSeq;++quoteSeq;d.remove();liveDialog=null;document.body.classList.remove('ssb-modal-open');trigger?.focus({preventScroll:true})});
  document.body.classList.add('ssb-modal-open');d.showModal();loadCalendar();
 }
 function init(root){if(root.dataset.ssbBound)return;root.dataset.ssbBound='1';let config;try{config=JSON.parse(root.dataset.ssbConfig)}catch{return;}if(config.type==='guest-checkout')return;let state=queryState();
@@ -80,8 +138,8 @@ function init(root){if(root.dataset.ssbBound)return;root.dataset.ssbBound='1';le
   state.guests=Math.max(1,Math.min(p.capacity||5,Number.isInteger(state.guests)?state.guests:2));let quote=null,seq=0,controller;
   const calendarIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/></svg>';
   root.innerHTML=`<div class="ssb-property-panel"><h3>Book your stay</h3><p>Choose your dates and number of guests.</p><form class="ssb-property-form"><button type="button" data-panel-date="in"><small>Check in</small><span data-panel-in></span>${calendarIcon}</button><button type="button" data-panel-date="out"><small>Check out</small><span data-panel-out></span>${calendarIcon}</button><label><small>Guests</small><select data-panel-guests aria-label="Number of guests">${Array.from({length:p.capacity||5},(_,i)=>`<option value="${i+1}">${i+1} ${i?'guests':'guest'}</option>`).join('')}</select><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3m1-17a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 4v3"/></svg></label><button type="submit" data-panel-continue ${p.connected?'':'disabled'}>Check availability →</button></form><p role="status" data-panel-status></p><div data-panel-quote></div><p class="ssb-note">Dates and prices are checked with Hostaway. No payment or reservation is made at this step.</p></div>`;
-  const $=selector=>root.querySelector(selector);
-  function update(selected=state,result=null){state={...selected};quote=result;root._ssbState={...state};$('[data-panel-continue]').disabled=!p.connected;$('[data-panel-in]').textContent=state.in?label(state.in):'Select date';$('[data-panel-out]').textContent=state.out?label(state.out):'Select date';$('[data-panel-guests]').value=state.guests;$('[data-panel-quote]').innerHTML=quote?quoteHTML(quote):'';$('[data-panel-continue]').textContent=quote?'Review stay →':'Check availability →';document.dispatchEvent(new CustomEvent('ssb:dates',{detail:{...state}}));}
+  const $=selector=>root.querySelector(selector),guests=guestSelect($('[data-panel-guests]'));
+  function update(selected=state,result=null){state={...selected};quote=result;root._ssbState={...state};$('[data-panel-continue]').disabled=!p.connected;$('[data-panel-in]').textContent=state.in?label(state.in):'Select date';$('[data-panel-out]').textContent=state.out?label(state.out):'Select date';$('[data-panel-guests]').value=state.guests;guests.sync();$('[data-panel-quote]').innerHTML=quote?quoteHTML(quote):'';$('[data-panel-continue]').textContent=quote?'Review stay →':'Check availability →';document.dispatchEvent(new CustomEvent('ssb:dates',{detail:{...state}}));}
   function pick(trigger,which){++seq;controller?.abort();$('[data-panel-status]').textContent='';openBooking(config,p,state,null,trigger,{picking:which,onUpdate:update});}
   async function check(){const id=++seq;controller?.abort();controller=new AbortController();quote=null;$('[data-panel-quote]').innerHTML='';$('[data-panel-status]').textContent='Checking availability and your full stay total…';$('[data-panel-continue]').disabled=true;
    try{const result=await api(config,'quote',{property:p.slug,...request(state)},controller.signal);if(id!==seq)return false;update(state,result);$('[data-panel-status]').textContent='';return true;}catch(e){if(e.name!=='AbortError'&&id===seq)$('[data-panel-status]').textContent=e.message;return false;}finally{if(id===seq)$('[data-panel-continue]').disabled=!p.connected;}}
@@ -96,10 +154,11 @@ function init(root){if(root.dataset.ssbBound)return;root.dataset.ssbBound='1';le
   root.querySelector('[data-recheck]').onclick=review;review();return;
  }
  root.innerHTML=`<form class="ssb-search"><button type="button" data-search-date="in">Arrival<br><span data-search-in></span></button><button type="button" data-search-date="out">Departure<br><span data-search-out></span></button><label>Guests<select name="guests">${Array.from({length:5},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}</select></label><button type="submit">Find a stay <svg class="ssb-search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button></form><p role="status" data-results-status></p><div class="ssb-grid" data-results></div>`;
- const form=root.querySelector('form');function labels(){root._ssbState={...state};root.querySelector('[data-search-in]').textContent=label(state.in);root.querySelector('[data-search-out]').textContent=label(state.out);form.elements.guests.value=state.guests}labels();let searchSeq=0;
+ const form=root.querySelector('form'),guests=guestSelect(form.elements.guests);function labels(){root._ssbState={...state};root.querySelector('[data-search-in]').textContent=label(state.in);root.querySelector('[data-search-out]').textContent=label(state.out);form.elements.guests.value=state.guests;guests.sync()}labels();let searchSeq=0;
  async function search(){if(!valid(state)){openBooking(config,null,state,selected=>{state=selected;labels();search()});return;}if(config.type==='search-form'){location.href=carryDates(config.suites,state);return;}const seq=++searchSeq;const status=root.querySelector('[data-results-status]'),results=root.querySelector('[data-results]');status.textContent='Finding available suites…';results.innerHTML='';try{const found=await api(config,'availability',request(state));if(seq!==searchSeq)return;const props=config.properties.filter(p=>found.properties[p.slug]?.available);results.innerHTML=props.map(card).join('');status.textContent=props.length?`${props.length} available stays`:'No stays match these dates and guests. Try another search.';
   for(const p of props){try{const q=await api(config,'quote',{property:p.slug,...request(state)});if(seq!==searchSeq)return;const target=root.querySelector(`[data-ssb-card-quote="${p.slug}"]`);target.innerHTML=`<strong>${esc(money(q.total,q.currency))} total</strong><p class="ssb-note">${q.nights} nights · fees and taxes included</p>`}catch(e){if(seq===searchSeq)root.querySelector(`[data-ssb-card-quote="${p.slug}"]`).textContent='Total could not be confirmed. Check availability to retry.';}}
  }catch(e){if(seq===searchSeq)status.textContent=e.message;}}
+ form.elements.guests.addEventListener('change',()=>{state.guests=Number(form.elements.guests.value);labels()});
  form.addEventListener('submit',e=>{e.preventDefault();state.guests=Number(form.elements.guests.value);search()});form.querySelectorAll('[data-search-date]').forEach(b=>b.onclick=()=>openBooking(config,null,state,selected=>{state=selected;labels()}));
  root._ssbSearch=selected=>{state=selected;labels();search()};if(valid(state)&&config.type!=='search-form')search();
 }
