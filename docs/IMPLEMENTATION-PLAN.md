@@ -1,6 +1,8 @@
+Native homepage cards and SVG actions — 8 December 2026: deliver the separate editable Elementor section 0.1.5, with native card content rather than a homepage shortcode. Preserve all surrounding marketing content. Booking 0.5.6 and the standalone homepage-search HTML use SVG diagonal arrows to avoid phone emoji rendering. The section was imported and edited in isolated WordPress/Elementor; live account operations remain outside this layout verification. See elementor/homepage-cards/IMPORT.md.
+
 Homepage-card exception — 7 December 2026: at the user’s request, Booking 0.5.5 reuses Explore other properties styling for the existing homepage property-card area through the dynamic All stay cards widget/shortcode. Preserve the rest of the original homepage; show all five published individual properties. No new importer/template delivery or payment/Hostaway adapter change.
 
-Search initial-state update — 7 December 2026: Booking 0.5.4 shows a search icon and initial prompt below the suite results form until searching begins. Loading/results/empty/error states and homepage search-only scope are preserved; invalid date labels fall back safely. This is a local plugin package, not a remote deployment or a change to Hostaway/payment behavior.
+Search initial-state update — 7 December 2026: Booking 0.5.4 shows a search icon and initial prompt below the suite results form until searching begins. Loading/result2s/empty/error states and homepage search-only scope are preserved; invalid date labels fall back safely. This is a local plugin package, not a remote deployment or a change to Hostaway/payment behavior.
 
 Dropdown update — 7 December 2026: Booking 0.5.2 adds olive/white guest menus to property forms, search and date dialogs while preserving native field values, provider quote change events and phone-drawer behavior. The search guest count also carries into the calendar before form submission. This is a local package update, not a staging installation or payment/synchronization acceptance.
 
@@ -38,30 +40,30 @@ User confirmations on 11 November 2026: original logos, property photographs, an
 
 ## Implementation decisions
 
-| Area | Planned approach |
-| --- | --- |
-| Local design | Semantic HTML, CSS, and small JavaScript modules; locally served and responsive |
-| Production CMS | WordPress and Elementor Pro; lean compatible theme selected after the existing-site audit |
-| Editorial pages | Native Elementor containers, headings, images, text, buttons, galleries, and reusable sections |
-| Booking functionality | One custom PHP plugin, working independently of page-builder layout |
-| Elementor integration | Custom widgets for search, listing grids, booking panels, and the selected checkout path |
-| Booking source | Hostaway for live availability, rates, reservation records, guest records, add-ons, and operational messages |
-| Checkout | Conditional on account-level proof; custom, Hostaway-native, or hybrid as described below |
-| Inventory | Map actual Hostaway listing IDs; validate the All Four Silos parent/child relationship |
-| Delivery | Elementor kit/templates, separate plugin ZIP, local prototype source, documentation, and verification results |
-| Versioning | Every delivered plugin change receives a new version, changelog entry, and uniquely versioned package |
+| Area                  | Planned approach                                                                                              |
+| --------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Local design          | Semantic HTML, CSS, and small JavaScript modules; locally served and responsive                               |
+| Production CMS        | WordPress and Elementor Pro; lean compatible theme selected after the existing-site audit                     |
+| Editorial pages       | Native Elementor containers, headings, images, text, buttons, galleries, and reusable sections                |
+| Booking functionality | One custom PHP plugin, working independently of page-builder layout                                           |
+| Elementor integration | Custom widgets for search, listing grids, booking panels, and the selected checkout path                      |
+| Booking source        | Hostaway for live availability, rates, reservation records, guest records, add-ons, and operational messages  |
+| Checkout              | Conditional on account-level proof; custom, Hostaway-native, or hybrid as described below                     |
+| Inventory             | Map actual Hostaway listing IDs; validate the All Four Silos parent/child relationship                        |
+| Delivery              | Elementor kit/templates, separate plugin ZIP, local prototype source, documentation, and verification results |
+| Versioning            | Every delivered plugin change receives a new version, changelog entry, and uniquely versioned package         |
 
 ## Design direction
 
 Use Georgia for headlines and editorial statements, Georgia Italic for emphasis, and Arial/system sans-serif for body copy and controls. Body and form text start at 16 px. System font stacks avoid a dependency on remote font loading.
 
-| Token | Value | Use |
-| --- | --- | --- |
-| Heritage Olive | `#7E8E76` | Brand fields and restrained accents |
-| Warm Cream | `#F8F5EB` | Supporting sections and soft surfaces |
-| Natural Tan | `#D6C3AE` | Rules, supporting panels, subtle accents |
-| Classic Black | `#000000` | Typography, controls, supplied black mark |
-| White | `#FFFFFF` | Main page field and supplied reverse mark |
+| Token          | Value     | Use                                       |
+| -------------- | --------- | ----------------------------------------- |
+| Heritage Olive | `#7E8E76` | Brand fields and restrained accents       |
+| Warm Cream     | `#F8F5EB` | Supporting sections and soft surfaces     |
+| Natural Tan    | `#D6C3AE` | Rules, supporting panels, subtle accents  |
+| Classic Black  | `#000000` | Typography, controls, supplied black mark |
+| White          | `#FFFFFF` | Main page field and supplied reverse mark |
 
 Use large property photography, generous space, fine rules, short captions, and considered asymmetry. Keep the supplied logo lockup intact with its required clear space. Use the client's photographs and logo artwork; any temporary review assets must be identified in the asset inventory. Do not invent amenities, reviews, offers, or ownership history.
 
@@ -73,20 +75,20 @@ The homepage design will open with quiet navigation and a persistent Book action
 
 Retain existing public URLs where practical. The paths below are initial routing intentions, not approved URL changes. Create a redirect map for any changes after the full crawl.
 
-| Page or template | Initial URL | Content and interactions |
-| --- | --- | --- |
-| Home | `/` | Hero, search, featured live grid, story, Hot Springs, guide, contact footer |
-| Our Suites | `/our-silo-suites/` | Editable introduction, all six options, All Suites/Silos/Group Stays filters |
-| Availability | `/availability/` | Dates, guests, eligible available suites, full stay totals, loading/error/empty states |
-| Silo 1–4 | Preserve `/silo-suite-1/` and audit the other slugs | Shared property layout with individual content and inventory |
-| Dairy Suite | Preserve audited existing slug | Same property layout; launch availability confirmed with the host |
-| All Four Silos | `/entire-silo-suites/` if retained | Group-specific explanation, capacities, pricing, and shared inventory rules |
-| Checkout | `/checkout/` or approved Hostaway integration route | Guest details, optional extras, itemised review, payment |
-| Confirmation | `/booking-confirmation/` where supported | Verified booking reference, payment state, next steps, support |
-| Local Guide | `/local-guide/` | Attractions, repeatable restaurant sections, direct links and tap-to-call |
-| Hot Springs | `/hot-springs/` | Confirmed offer, eligibility, purchase/redemption steps, partner links |
-| Supporting pages | Confirm existing URLs | Contact/help, privacy, terms, cancellation information, and 404 |
-| Global components | Shared | Desktop/mobile navigation, footer, date dialog, lightbox, booking bars |
+| Page or template  | Initial URL                                         | Content and interactions                                                               |
+| ----------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Home              | `/`                                                 | Hero, search, featured live grid, story, Hot Springs, guide, contact footer            |
+| Our Suites        | `/our-silo-suites/`                                 | Editable introduction, all six options, All Suites/Silos/Group Stays filters           |
+| Availability      | `/availability/`                                    | Dates, guests, eligible available suites, full stay totals, loading/error/empty states |
+| Silo 1–4          | Preserve `/silo-suite-1/` and audit the other slugs | Shared property layout with individual content and inventory                           |
+| Dairy Suite       | Preserve audited existing slug                      | Same property layout; launch availability confirmed with the host                      |
+| All Four Silos    | `/entire-silo-suites/` if retained                  | Group-specific explanation, capacities, pricing, and shared inventory rules            |
+| Checkout          | `/checkout/` or approved Hostaway integration route | Guest details, optional extras, itemised review, payment                               |
+| Confirmation      | `/booking-confirmation/` where supported            | Verified booking reference, payment state, next steps, support                         |
+| Local Guide       | `/local-guide/`                                     | Attractions, repeatable restaurant sections, direct links and tap-to-call              |
+| Hot Springs       | `/hot-springs/`                                     | Confirmed offer, eligibility, purchase/redemption steps, partner links                 |
+| Supporting pages  | Confirm existing URLs                               | Contact/help, privacy, terms, cancellation information, and 404                        |
+| Global components | Shared                                              | Desktop/mobile navigation, footer, date dialog, lightbox, booking bars                 |
 
 Supporting policies require client-approved content. A contact page is optional if the contact/footer experience is sufficient. FAQs can be reusable sections. A separate About page is optional; the farm story initially lives on Home. These additions do not expand the six booking options.
 
@@ -105,11 +107,11 @@ HTML design can progress while access is being provisioned. Live checkout engine
 
 ### Checkout decision
 
-| Path | Choose when | Required proof |
-| --- | --- | --- |
-| A — Custom | The account supports all required operations through supported APIs and tokenised/hosted payment fields | Every add-on, financial total, charge, reservation, guest record, and message automation works end to end |
-| B — Hostaway-native final step | Hostaway's supported booking experience meets the add-on and payment requirements | Parameter handoff, branding, mobile usability, completion tracking, and return behaviour work in practice |
-| C — Hybrid | A supported handoff can preserve choices without splitting the booking into conflicting records | No re-entry, duplicated charges, missing add-ons, or inconsistent totals |
+| Path                           | Choose when                                                                                             | Required proof                                                                                            |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| A — Custom                     | The account supports all required operations through supported APIs and tokenised/hosted payment fields | Every add-on, financial total, charge, reservation, guest record, and message automation works end to end |
+| B — Hostaway-native final step | Hostaway's supported booking experience meets the add-on and payment requirements                       | Parameter handoff, branding, mobile usability, completion tracking, and return behaviour work in practice |
+| C — Hybrid                     | A supported handoff can preserve choices without splitting the booking into conflicting records         | No re-entry, duplicated charges, missing add-ons, or inconsistent totals                                  |
 
 Reject any approach that drops an existing add-on or changes the client's payment-processing arrangement. Do not add WooCommerce or another reservation system by default.
 
@@ -145,16 +147,16 @@ Prototype acceptance: every page is navigable; dates persist; there is no horizo
 
 Elementor stores structured page data as JSON and supports custom widgets. The deliverable will translate the approved HTML into that structure rather than placing the whole site inside an HTML widget. [Elementor data structure](https://developers.elementor.com/docs/data-structure/), [custom widgets](https://developers.elementor.com/docs/widgets/).
 
-| Content | Client control |
-| --- | --- |
-| Editorial headings, text, photos, buttons, layouts | Native Elementor editing, positioning, duplication, and removal |
-| Header/footer/navigation | Elementor Theme Builder with WordPress-managed menus |
-| Local Guide places and offers | Repeatable native sections/templates |
-| Property editorial extras | Editable gallery/intro/amenity commentary/rules notes around the shared layout |
-| Hostaway property facts and source gallery | Synced data with optional explicit editorial overrides; editing an override never silently changes operational Hostaway data |
-| Listing grids | Widget controls for columns, ordering, inclusion, labels, and card presentation |
-| Search/calendar/booking/checkout | Moveable widgets with selected presentation controls; functional rules and live values remain plugin-owned |
-| Prices, availability, add-on catalogue, payments | Managed through Hostaway and the verified payment flow |
+| Content                                            | Client control                                                                                                               |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Editorial headings, text, photos, buttons, layouts | Native Elementor editing, positioning, duplication, and removal                                                              |
+| Header/footer/navigation                           | Elementor Theme Builder with WordPress-managed menus                                                                         |
+| Local Guide places and offers                      | Repeatable native sections/templates                                                                                         |
+| Property editorial extras                          | Editable gallery/intro/amenity commentary/rules notes around the shared layout                                               |
+| Hostaway property facts and source gallery         | Synced data with optional explicit editorial overrides; editing an override never silently changes operational Hostaway data |
+| Listing grids                                      | Widget controls for columns, ordering, inclusion, labels, and card presentation                                              |
+| Search/calendar/booking/checkout                   | Moveable widgets with selected presentation controls; functional rules and live values remain plugin-owned                   |
+| Prices, availability, add-on catalogue, payments   | Managed through Hostaway and the verified payment flow                                                                       |
 
 Keep an explicit source map for gallery, descriptions, amenities, and policies. Default operational facts to Hostaway; allow separate editorial content in Elementor without creating contradictory capacities or offers. A synced gallery remains available even if an editor adds a separate editorial gallery.
 
@@ -170,19 +172,19 @@ Working name: **Silo Suites Booking**, slug `silosuites-booking`, namespace/pref
 
 ### Planned modules
 
-| Module | Responsibility |
-| --- | --- |
-| Bootstrap and compatibility | Dependency checks, supported runtime declarations, activation, upgrades, safe deactivation |
-| Settings and diagnostics | Listing mapping, environment, checkout mode, sync health, last successful jobs, actionable admin notices |
-| Hostaway client | Server-side HTTP, token handling, timeouts, validation, pagination, bounded retries, redacted logs |
-| Listing synchronisation | Approved listing cache, media references, source/override mapping, scheduled refresh |
+| Module                         | Responsibility                                                                                                |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| Bootstrap and compatibility    | Dependency checks, supported runtime declarations, activation, upgrades, safe deactivation                    |
+| Settings and diagnostics       | Listing mapping, environment, checkout mode, sync health, last successful jobs, actionable admin notices      |
+| Hostaway client                | Server-side HTTP, token handling, timeouts, validation, pagination, bounded retries, redacted logs            |
+| Listing synchronisation        | Approved listing cache, media references, source/override mapping, scheduled refresh                          |
 | Availability and quote service | Date/capacity validation, restrictions, group eligibility, authoritative totals, short-lived quote references |
-| REST controllers | Narrow public browsing endpoints; session-bound quote/checkout endpoints; protected administrative operations |
-| Checkout adapter | Selected supported API or native/hybrid handoff, extras, payment lifecycle, return handling |
-| Webhooks and jobs | Fast acknowledgement, event deduplication, background refresh, reconciliation and alerts |
-| Elementor bridge | Widgets, controls, dynamic tags where useful, meaningful editor previews |
-| Frontend assets | Accessible calendar, results, booking panel, state management, progressive enhancements |
-| Lifecycle and packaging | Version/schema migrations, uninstall policy, release manifest, versioned ZIP |
+| REST controllers               | Narrow public browsing endpoints; session-bound quote/checkout endpoints; protected administrative operations |
+| Checkout adapter               | Selected supported API or native/hybrid handoff, extras, payment lifecycle, return handling                   |
+| Webhooks and jobs              | Fast acknowledgement, event deduplication, background refresh, reconciliation and alerts                      |
+| Elementor bridge               | Widgets, controls, dynamic tags where useful, meaningful editor previews                                      |
+| Frontend assets                | Accessible calendar, results, booking panel, state management, progressive enhancements                       |
+| Lifecycle and packaging        | Version/schema migrations, uninstall policy, release manifest, versioned ZIP                                  |
 
 Use WordPress HTTP and platform APIs where suitable. Separate the provider adapter from guest-facing components so changing a supported endpoint or checkout path does not require rebuilding every page. Keep function logic out of Elementor JSON and miscellaneous theme snippets.
 
@@ -233,21 +235,21 @@ This rule is also recorded in the repository's [AGENTS.md](../AGENTS.md) for fut
 
 ## Phase 5 — Verification and acceptance
 
-| Area | Required evidence |
-| --- | --- |
-| Design | Approved phone/desktop pages, component guide, complete state coverage |
-| Date-first journey | Dates/guests survive Home → results → property → checkout, refresh, and back navigation |
-| Inventory | Minimum stays, arrival restrictions, capacity, sold-out dates, concurrent attempts, group/child blocking and release |
-| Reservations | Each of six options tested with and without an applicable add-on; full fields, source, totals, extras, and payment recorded in Hostaway |
-| Add-ons | Every configured eligible add-on, pricing basis, quantity, taxes, catalogue changes, optional skip behaviour |
-| Payments | Success, decline, challenge, interruption, duplicate submission, ambiguous timeout, changed inventory, refund/void/recovery |
-| Messaging | Confirmation and scheduled automations plus host-to-guest-to-host round trip in the same Hostaway thread |
-| Reliability | Provider outage, rate limit, missed/duplicate/reordered webhook, expired token, worker failure, redacted logs, alert delivery |
-| Elementor | Client edits/moves editorial elements and allowed widgets; fresh-install kit/plugin import is proven |
-| Accessibility | Keyboard and screen-reader spot checks, focus restoration, date picker semantics, 44 px targets, contrast, zoom and reduced motion |
-| Browsers and devices | Current supported Safari/iPhone, Chrome/Android, desktop Chrome/Safari/Firefox/Edge; actual phones for booking/payment |
-| Performance | Mobile Lighthouse target ≥90 on Home/property pages, LCP ≤2.5 s, CLS ≤0.1, INP ≤200 ms target; test all page types |
-| SEO and delivery | URLs/redirects, metadata, canonical policy, sitemap, forms, partner links, analytics consent and staging index protection |
+| Area                 | Required evidence                                                                                                                       |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Design               | Approved phone/desktop pages, component guide, complete state coverage                                                                  |
+| Date-first journey   | Dates/guests survive Home → results → property → checkout, refresh, and back navigation                                                 |
+| Inventory            | Minimum stays, arrival restrictions, capacity, sold-out dates, concurrent attempts, group/child blocking and release                    |
+| Reservations         | Each of six options tested with and without an applicable add-on; full fields, source, totals, extras, and payment recorded in Hostaway |
+| Add-ons              | Every configured eligible add-on, pricing basis, quantity, taxes, catalogue changes, optional skip behaviour                            |
+| Payments             | Success, decline, challenge, interruption, duplicate submission, ambiguous timeout, changed inventory, refund/void/recovery             |
+| Messaging            | Confirmation and scheduled automations plus host-to-guest-to-host round trip in the same Hostaway thread                                |
+| Reliability          | Provider outage, rate limit, missed/duplicate/reordered webhook, expired token, worker failure, redacted logs, alert delivery           |
+| Elementor            | Client edits/moves editorial elements and allowed widgets; fresh-install kit/plugin import is proven                                    |
+| Accessibility        | Keyboard and screen-reader spot checks, focus restoration, date picker semantics, 44 px targets, contrast, zoom and reduced motion      |
+| Browsers and devices | Current supported Safari/iPhone, Chrome/Android, desktop Chrome/Safari/Firefox/Edge; actual phones for booking/payment                  |
+| Performance          | Mobile Lighthouse target ≥90 on Home/property pages, LCP ≤2.5 s, CLS ≤0.1, INP ≤200 ms target; test all page types                      |
+| SEO and delivery     | URLs/redirects, metadata, canonical policy, sitemap, forms, partner links, analytics consent and staging index protection               |
 
 Use lab performance reports on staging and distinguish them from field data. Field Core Web Vitals need real traffic; a Lighthouse score does not prove production INP or guarantee all guests meet the targets. Record test conditions and third-party limitations. Optimise the hero, image variants, layout dimensions, Elementor DOM, and route-specific scripts early.
 
@@ -265,15 +267,15 @@ Configure production scheduler, webhook endpoints, cache exclusions, monitored a
 
 ## Work order and dependencies
 
-| Milestone | Completion condition | Main dependency |
-| --- | --- | --- |
-| Plan | Written implementation plan and recorded unknowns | Complete in this milestone |
-| First HTML review | Home, global navigation/footer, search, phone and desktop layouts | Identify supplied assets in workspace |
-| Booking discovery proof | Written supported checkout path and group-inventory evidence | Secure account/staging access |
-| Full HTML review | All pages and guest-flow states available locally | Content validation; chosen checkout before final sign-off |
-| Elementor/plugin build | Editable staging site connected to approved services | Design sign-off and integration proof |
-| Acceptance | Import, functional, device, performance, and operations evidence | Approved test environment and procedure |
-| Launch | Approved deployment, rollback, first-booking verification | Written launch approval |
+| Milestone               | Completion condition                                              | Main dependency                                           |
+| ----------------------- | ----------------------------------------------------------------- | --------------------------------------------------------- |
+| Plan                    | Written implementation plan and recorded unknowns                 | Complete in this milestone                                |
+| First HTML review       | Home, global navigation/footer, search, phone and desktop layouts | Identify supplied assets in workspace                     |
+| Booking discovery proof | Written supported checkout path and group-inventory evidence      | Secure account/staging access                             |
+| Full HTML review        | All pages and guest-flow states available locally                 | Content validation; chosen checkout before final sign-off |
+| Elementor/plugin build  | Editable staging site connected to approved services              | Design sign-off and integration proof                     |
+| Acceptance              | Import, functional, device, performance, and operations evidence  | Approved test environment and procedure                   |
+| Launch                  | Approved deployment, rollback, first-booking verification         | Written launch approval                                   |
 
 Discovery and HTML design can overlap. Allow separate revision cycles for design and integration. Set calendar dates and a firm engineering estimate after the checkout proof; custom checkout can change the effort materially.
 

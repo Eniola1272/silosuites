@@ -2,6 +2,8 @@
 
 ## Current client direction — 16 November 2026
 
+- 8 December: deliver homepage property cards as a separate native Elementor saved-section template so the client can edit card content and layout; this supersedes the shortcode recommendation for that homepage section. Keep live availability actions connected to Booking. Use SVG diagonal arrows, never emoji-prone text arrows, in homepage search/card booking actions.
+
 - 7 December homepage exception: update only the existing property-card area to match the Explore other properties cards, using the dynamic All stay cards widget/shortcode. Show all five published individual properties; preserve the rest of the homepage.
 - 7 December: booking guest dropdown menus use client olive #81ad7b with white options; closed fields remain white. Theme property/search/date-dialog controls consistently while preserving native values, capacity/quote changes, keyboard selection and mobile-drawer behavior.
 

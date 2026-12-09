@@ -1,0 +1,67 @@
+{
+  "source": "https://darkseagreen-butterfly-103736.hostingersite.com/wp-json/silosuites/v1/properties",
+  "reviewed_on": "2026-12-08",
+  "note": "Public property display metadata only. Native template defaults are editable snapshots, never availability or authoritative date-specific prices.",
+  "properties": [
+    {
+      "slug": "silo-1",
+      "name": "Silo Suite 1",
+      "capacity": 4,
+      "bedrooms": 1,
+      "beds": 2,
+      "image": "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/53758-143824-1yY5-PTT891GaO6a3SMQ2HLImIHF--emSLMYGt41BJC4-6437840fb9b72",
+      "template_image": {
+        "id": 6115,
+        "url": "https://darkseagreen-butterfly-103736.hostingersite.com/wp-content/uploads/2026/11/properties-silo-1-photo-1.jpg"
+      }
+    },
+    {
+      "slug": "silo-2",
+      "name": "Silo Suite 2",
+      "capacity": 5,
+      "bedrooms": 2,
+      "beds": 3,
+      "image": "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/53758-143823-IPX1TXjd0PUn4cpvfVdK-v9PJoS7DP9eOihZ51Eo8hM-68cb8574d03f7",
+      "template_image": {
+        "id": 6120,
+        "url": "https://darkseagreen-butterfly-103736.hostingersite.com/wp-content/uploads/2026/11/properties-silo-2-photo-1.jpg"
+      }
+    },
+    {
+      "slug": "silo-3",
+      "name": "Silo Suite 3",
+      "capacity": 5,
+      "bedrooms": 2,
+      "beds": 3,
+      "image": "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/53758-143826-xTWVTpfxKP3nvdACDrTsXvZETn0-QSnG3iEv1STQPRs-68cc0c2382539",
+      "template_image": {
+        "id": 6140,
+        "url": "https://darkseagreen-butterfly-103736.hostingersite.com/wp-content/uploads/2026/11/properties-silo-3-photo-1.jpg"
+      }
+    },
+    {
+      "slug": "silo-4",
+      "name": "Silo Suite 4",
+      "capacity": 4,
+      "bedrooms": 1,
+      "beds": 2,
+      "image": "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/53758-143825-1sANJs7YsxZOQEP9ErlCd60Oe7WPtjKpM36vhNcdCpE-6436d4a53f87e",
+      "template_image": {
+        "id": 1559,
+        "url": "https://darkseagreen-butterfly-103736.hostingersite.com/wp-content/uploads/2025/09/The-Silo-Suites-50-1-scaled.jpg"
+      }
+    },
+    {
+      "slug": "dairy",
+      "name": "The Dairy Suite",
+      "capacity": 2,
+      "bedrooms": 1,
+      "beds": 2,
+      "image": "https://hostaway-platform.s3.us-west-2.amazonaws.com/listing/53758-603415-xp7UCEJE0XGI1O9wSl5f9wmRI18ivDv2kSpXBYtVLvw-6aebb6ac32302",
+      "template_image": {
+        "id": 3467,
+        "url": "https://darkseagreen-butterfly-103736.hostingersite.com/wp-content/uploads/2026/04/studio-apartmentsdwww.jpg"
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "version": "0.1.5",
+  "scope": "standalone-homepage-card-section",
+  "elementor_schema": "0.4",
+  "type": "section",
+  "booking_plugin_minimum": "0.5.6",
+  "source_export": "elementor-3801-2026-11-11.json"
+}
