@@ -1,0 +1,329 @@
+{
+  "silo-1": {
+    "title": "Silo Suite 1 - Near Zion National Park",
+    "description": "This silo is located at the SILO SUITES in La Verkin, UT on the Historical Church Dairy Farm. Come experience a peaceful stay in a luxury silo, full of farmhouse charm near Zion National Park. Reset and rejuvenate in our unique Silo Suite! Our creative design is well thought-out for you to enjoy a memorable stay.",
+    "beds": "2 Queen beds",
+    "space": [
+      "This silo sleeps 1 to 4. It has 2 queen beds.",
+      "Kitchenette with fridge, microwave, and full dining utensils for 4",
+      "Open concept, vaulted ceiling",
+      "Loft with bed",
+      "Mini-split HVAC with whisper-quiet AC and heat",
+      "Walk-in shower",
+      "Fire pit and BBQ",
+      "Free WiFi",
+      "Onsite EV charger"
+    ],
+    "source": "Client-supplied property content, 12 December 2026; spelling and punctuation corrected only.",
+    "amenities": {
+      "Bathroom": [
+        "Hair dryer",
+        "Kirkland shampoo",
+        "Kirkland conditioner",
+        "Kirkland body soap",
+        "Hot water",
+        "Kitchen essentials"
+      ],
+      "Bedroom and laundry": [
+        "Towels, bed sheets, soap, and toilet paper",
+        "Elevator",
+        "Bed linens",
+        "Extra pillows and blankets",
+        "Iron"
+      ],
+      "Kitchen and dining": [
+        "Microwave",
+        "Dishes and silverware",
+        "Mini fridge",
+        "Coffee maker: Keurig coffee machine",
+        "Wine glasses",
+        "Toaster",
+        "Coffee"
+      ],
+      "Heating and cooling": [
+        "Air conditioning",
+        "Heating - split type ductless system"
+      ],
+      "Home safety": [
+        "Smoke alarm",
+        "Fire extinguisher"
+      ],
+      "Entertainment": [
+        "Ethernet connection",
+        "TV"
+      ],
+      "Internet and office": [
+        "Wifi"
+      ],
+      "Outdoor": [
+        "Fire pit"
+      ],
+      "Parking and facilities": [
+        "Free parking on premises",
+        "EV charger"
+      ],
+      "Services": [
+        "Self check-in",
+        "Smart lock"
+      ]
+    },
+    "rules": [
+      "Check-in: 3 pm",
+      "Check-out: 10 am",
+      "Children: allowed",
+      "Smoking: not allowed",
+      "Parties and events: not allowed"
+    ],
+    "cancellation": [
+      "100% refund up to 14 days before arrival",
+      "50% refund up to 7 days before arrival"
+    ]
+  },
+  "silo-3": {
+    "title": "Silo Suite 3 - Near Zion National Park",
+    "description": "This silo is located at the SILO SUITES in La Verkin, UT on the Historical Church Family Dairy Farm. Come experience a peaceful stay in a luxury silo, full of farmhouse charm near Zion National Park. Reset and rejuvenate in our unique Silo Suite! Our creative design is well thought-out for you to enjoy a memorable stay.",
+    "beds": "1 King, 1 Queen, 1 Twin bed",
+    "space": [
+      "Designed with farmhouse charm",
+      "1 King, 1 Queen, 1 Twin bed",
+      "Kitchenette with mini-fridge, microwave, cooktop, coffee maker, toaster, and dining supplies for 5",
+      "Tile shower",
+      "Fire pit and BBQ charcoal grill",
+      "Open layout with vaulted ceilings for a spacious feel",
+      "Mini-split HVAC system for a quiet and comfortable stay",
+      "Free WiFi",
+      "Onsite EV charger",
+      "Located in La Verkin near grocery stores, laundromat, restaurants",
+      "30-minute drive to the entrance of Zion National Park",
+      "Book now for a unique stay at SILO SUITES; this is one of four silo suites available"
+    ],
+    "source": "Client-supplied property content, 12 December 2026; spelling and punctuation corrected only.",
+    "amenities": {
+      "Bathroom": [
+        "Hair dryer",
+        "Kirkland shampoo",
+        "Kirkland conditioner",
+        "Kirkland body soap",
+        "Hot water",
+        "Kitchen essentials"
+      ],
+      "Bedroom and laundry": [
+        "Towels, bed sheets, soap, and toilet paper",
+        "Elevator",
+        "Bed linens",
+        "Extra pillows and blankets",
+        "Iron"
+      ],
+      "Kitchen and dining": [
+        "Microwave",
+        "Dishes and silverware",
+        "Mini fridge",
+        "Coffee maker: Keurig coffee machine",
+        "Wine glasses",
+        "Toaster",
+        "Coffee"
+      ],
+      "Heating and cooling": [
+        "Air conditioning",
+        "Heating - split type ductless system"
+      ],
+      "Home safety": [
+        "Smoke alarm",
+        "Fire extinguisher"
+      ],
+      "Entertainment": [
+        "Ethernet connection",
+        "TV"
+      ],
+      "Internet and office": [
+        "Wifi"
+      ],
+      "Outdoor": [
+        "Fire pit"
+      ],
+      "Parking and facilities": [
+        "Free parking on premises",
+        "EV charger"
+      ],
+      "Services": [
+        "Self check-in",
+        "Smart lock"
+      ]
+    },
+    "rules": [
+      "Check-in: 3 pm",
+      "Check-out: 10 am",
+      "Children: allowed",
+      "Smoking: not allowed",
+      "Parties and events: not allowed"
+    ],
+    "cancellation": [
+      "100% refund up to 14 days before arrival",
+      "50% refund up to 7 days before arrival"
+    ]
+  },
+  "silo-4": {
+    "title": "Silo Suite 4 - Near Zion National Park",
+    "description": "This silo is located at the SILO SUITES in La Verkin, UT on the Historical Church Dairy Farm. Come experience a peaceful stay in a luxury silo, full of farmhouse charm near Zion National Park. Reset and rejuvenate in our unique Silo Suite! Our creative design is well thought-out for you to enjoy a memorable stay.",
+    "beds": "1 Queen on main floor, 1 Queen in loft",
+    "space": [
+      "Designed with farmhouse charm",
+      "1 Queen on main floor, 1 Queen in loft",
+      "Kitchenette with mini-fridge, microwave, cooktop, coffee maker, toaster, and dining supplies for 4",
+      "Tile shower",
+      "Fire pit and BBQ charcoal grill",
+      "Open layout with vaulted ceilings for a spacious feel",
+      "Mini-split HVAC system for a quiet and comfortable stay",
+      "Free WiFi",
+      "Onsite EV charger",
+      "Located in La Verkin near grocery stores, laundromat, restaurants",
+      "30-minute drive to the entrance of Zion National Park",
+      "Book now for a unique stay at SILO SUITES; this is one of four silo suites available"
+    ],
+    "source": "Client-supplied property content, 12 December 2026; spelling and punctuation corrected only.",
+    "amenities": {
+      "Bathroom": [
+        "Hair dryer",
+        "Kirkland shampoo",
+        "Kirkland conditioner",
+        "Kirkland body soap",
+        "Hot water",
+        "Kitchen essentials"
+      ],
+      "Bedroom and laundry": [
+        "Towels, bed sheets, soap, and toilet paper",
+        "Elevator",
+        "Bed linens",
+        "Extra pillows and blankets",
+        "Iron"
+      ],
+      "Kitchen and dining": [
+        "Microwave",
+        "Dishes and silverware",
+        "Mini fridge",
+        "Coffee maker: Keurig coffee machine",
+        "Wine glasses",
+        "Toaster",
+        "Coffee"
+      ],
+      "Heating and cooling": [
+        "Air conditioning",
+        "Heating - split type ductless system"
+      ],
+      "Home safety": [
+        "Smoke alarm",
+        "Fire extinguisher"
+      ],
+      "Entertainment": [
+        "Ethernet connection",
+        "TV"
+      ],
+      "Internet and office": [
+        "Wifi"
+      ],
+      "Outdoor": [
+        "Fire pit"
+      ],
+      "Parking and facilities": [
+        "Free parking on premises",
+        "EV charger"
+      ],
+      "Services": [
+        "Self check-in",
+        "Smart lock"
+      ]
+    },
+    "rules": [
+      "Check-in: 3 pm",
+      "Check-out: 10 am",
+      "Children: allowed",
+      "Smoking: not allowed",
+      "Parties and events: not allowed"
+    ],
+    "cancellation": [
+      "100% refund up to 14 days before arrival",
+      "50% refund up to 7 days before arrival"
+    ]
+  },
+  "dairy": {
+    "title": "Cozy Dairy Suite | Near Zion Canyon Hot Springs",
+    "notice": "This new suite is currently under construction. Some photos shown are from our other Silo Suites properties and reflect our style. New photos will be added soon.",
+    "description": "Located in the historic Church’s Dairy building, established in 1929, this cozy retreat for two features a king bed, sofa, TV, kitchenette, and walk-in shower. Just minutes from Zion Canyon Hot Springs and a short drive to Zion National Park.",
+    "beds": "1 King bed, 1 Queen sofa sleeper",
+    "space": [
+      "Designed with farmhouse charm",
+      "1 King bed, 1 Queen sofa sleeper",
+      "Kitchenette with mini-fridge, microwave, coffee maker, toaster, and dining supplies for 4. Designed for light food preparation, snacks, and reheating meals rather than full cooking.",
+      "Tile shower",
+      "Open layout with vaulted ceilings for a spacious feel",
+      "Mini-split HVAC system for a quiet and comfortable stay",
+      "Free WiFi",
+      "Onsite EV charger",
+      "Located in La Verkin near grocery stores, laundromat, restaurants",
+      "30-minute drive to the entrance of Zion National Park / 10-minute walk to Zion Canyon Hot Springs"
+    ],
+    "source": "Client-supplied property content, 12 December 2026; spelling and punctuation corrected only.",
+    "amenities": {
+      "Bathroom": [
+        "Hair dryer",
+        "Kirkland shampoo",
+        "Kirkland conditioner",
+        "Kirkland body soap",
+        "Hot water",
+        "Kitchen essentials"
+      ],
+      "Bedroom and laundry": [
+        "Towels, bed sheets, soap, and toilet paper",
+        "Elevator",
+        "Bed linens",
+        "Extra pillows and blankets",
+        "Iron"
+      ],
+      "Kitchen and dining": [
+        "Microwave",
+        "Dishes and silverware",
+        "Mini fridge",
+        "Coffee maker: Keurig coffee machine",
+        "Wine glasses",
+        "Toaster",
+        "Coffee"
+      ],
+      "Heating and cooling": [
+        "Air conditioning",
+        "Heating - split type ductless system"
+      ],
+      "Home safety": [
+        "Smoke alarm",
+        "Fire extinguisher"
+      ],
+      "Entertainment": [
+        "Ethernet connection",
+        "TV"
+      ],
+      "Internet and office": [
+        "Wifi"
+      ],
+      "Outdoor": [
+        "Fire pit"
+      ],
+      "Parking and facilities": [
+        "Free parking on premises",
+        "EV charger"
+      ],
+      "Services": [
+        "Self check-in",
+        "Smart lock"
+      ]
+    },
+    "rules": [
+      "Check-in: 3 pm",
+      "Check-out: 10 am",
+      "Smoking: not allowed",
+      "Parties and events: not allowed"
+    ],
+    "cancellation": [
+      "100% refund up to 14 days before arrival",
+      "50% refund up to 7 days before arrival"
+    ]
+  }
+}

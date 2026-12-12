@@ -2,6 +2,8 @@
 
 ## Current client direction — 16 November 2026
 
+- 12 December: full supplied property editorial and native popup content is included in Design Importer 0.3.3. Booking 0.5.7 routes the existing native homepage search to results without inserting a second search form. Galleries bundle 28/26/28/16/8 accessible photos; Dairy URLs were refreshed via read-only Hostaway metadata. Preserve Dairy construction/borrowed-photo disclosures and its two-guest capacity. See docs/PROPERTY-CONTENT-2026-12-12.md.
+
 - 8 December: deliver homepage property cards as a separate native Elementor saved-section template so the client can edit card content and layout; this supersedes the shortcode recommendation for that homepage section. Keep live availability actions connected to Booking. Use SVG diagonal arrows, never emoji-prone text arrows, in homepage search/card booking actions.
 
 - 7 December homepage exception: update only the existing property-card area to match the Explore other properties cards, using the dynamic All stay cards widget/shortcode. Show all five published individual properties; preserve the rest of the homepage.

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Silo Suites Design Importer
  * Description: Imports the supplied Silo Suites media and editable Elementor booking and property templates. Does not change the live homepage or connect to Hostaway.
- * Version: 0.3.2
+ * Version: 0.3.3
  * Requires at least: 6.8
  * Requires PHP: 7.4
  * Author: Homlay
@@ -13,7 +13,7 @@
 namespace SiloSuites\DesignImporter;
 
 defined( 'ABSPATH' ) || exit;
-const VERSION = '0.3.2';
+const VERSION = '0.3.3';
 const TEMPLATE_NAMES = ['booking-search','booking-checkout','property-silo-1','property-silo-2','property-silo-3','property-silo-4','property-dairy'];
 
 add_action( 'admin_menu', function () {
@@ -121,8 +121,8 @@ function admin_page() {
         <?php endif; ?>
         <h2>Use only on staging first</h2>
         <p>Seven current saved templates are included: Our suites, Checkout review, and five individual property pages. No homepage, Hot Springs, Local Guide, header or footer replacement is included.</p>
-        <p>Insert a template into its own draft/private page using Elementor Full Width and keep the original site header/footer. Activate Silo Suites Booking 0.3.14 or later to render the live-data widgets. A connection/mapping check is required. Payment and reservation creation remain disabled.</p>
-        <p>Silo Suite 2 contains the supplied full editorial and popup content. The other four templates contain verified room facts, original photos, reviews, map and host story; their complete property descriptions/amenities/rules must be migrated and approved before launch.</p>
+        <p>Insert a template into its own draft/private page using Elementor Full Width and keep the original site header/footer. Activate Silo Suites Booking 0.5.7 or later to render the live-data widgets. A connection/mapping check is required. Checkout remains separately controlled by the Booking plugin’s staging test settings; this importer never enables payment or reservation creation.</p>
+        <p>All five templates contain client-supplied descriptions, sleeping cards, amenities, house rules and cancellation content in native editable widgets and popup containers. Full available galleries are bundled: 28/26/28/16 photos for Silos 1/2/3/4 and eight current Dairy photos. Dairy retains its construction and borrowed-photo notice.</p>
         <p>After importing, you can deactivate this installer. The Media Library assets and native Elementor content remain.</p>
     </div>
     <?php

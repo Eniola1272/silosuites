@@ -1,3 +1,7 @@
+Verified locally on fresh WordPress 7.2 / Elementor 4.4.2: all five property pages, four editable popups each, 106 gallery photos, phone galleries/drawers, native editor controls and both search/checkout-review entry paths passed with simulated provider responses. Not installed on staging.
+
+12 December 2026: Booking 0.5.7 fixes duplicate native homepage search by routing to the configured results page. Design Importer 0.3.3 populates all five native property templates with the client’s editorial/popup content and 106 accessible gallery images. Dairy keeps its construction/borrowed-photo notice; its eight current photo URLs were refreshed through read-only Hostaway metadata. See docs/PROPERTY-CONTENT-2026-12-12.md and elementor/PROPERTY-IMPORT.md. Local delivery only; existing staging pages require template replacement, and no payment/reservation sync acceptance is implied.
+
 # Silo Suites
 
 Latest delivery — 8 December 2026. Native homepage card section 0.1.5 is the preferred editable homepage delivery; Booking 0.5.6 replaces diagonal text arrows with SVG icons. Upload the requested files to staging and clear caches. The user’s 3 December screenshot confirms the preceding guest-test checkout is installed, enabled and privately configured on staging; no completed remote reservation/webhook proof has been supplied. Native template delivery remains 26 November 2026. Preserve the original Homepage, Hot Springs, Local Guide and theme header/footer. Custom design covers booking search/results, individual properties and checkout review.
