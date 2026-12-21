@@ -124,7 +124,12 @@ dialog.ss-date-dialog#ss-date-dialog .ss-eyebrow {
   box-shadow: none;
   cursor: pointer;
 }
-.ss-design.ss-search-block .ss-search-submit:hover { background: var(--ss-search-dark); border-color: var(--ss-search-dark); color: #fff; }
+.ss-design.ss-search-block .ss-search-submit:hover { background: var(--ss-search-olive); border-color: var(--ss-search-olive); color: #fff; }
+.ss-design.ss-search-block .ss-search-date:hover { background: #fff; border-color: #abb6a5; color: var(--ss-search-ink); }
+.ss-design.ss-search-block .ss-search button,
+dialog.ss-date-dialog#ss-date-dialog button { transition: none; }
+.ss-design.ss-search-block .ss-search button:hover,
+dialog.ss-date-dialog#ss-date-dialog button:hover { transform: none; filter: none; box-shadow: none; }
 .ss-design.ss-search-block .ss-search-submit > span { flex-shrink: 0; font-size: 25px; line-height: 1; color: inherit; }
 .ss-design.ss-search-block .ss-search-date:focus-visible,
 .ss-design.ss-search-block .ss-search-submit:focus-visible,
@@ -184,7 +189,6 @@ dialog.ss-date-dialog#ss-date-dialog .ss-weekdays,
 dialog.ss-date-dialog#ss-date-dialog .ss-day-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
 dialog.ss-date-dialog#ss-date-dialog .ss-weekdays span { padding: 0 0 12px; font-size: 12px; text-align: center; }
 dialog.ss-date-dialog#ss-date-dialog .ss-cal-day { width: 100%; min-height: 44px; padding: 0; border: 0; border-radius: 0; }
-dialog.ss-date-dialog#ss-date-dialog .ss-cal-day:hover:not(:disabled) { background: #ffffff26; }
 dialog.ss-date-dialog#ss-date-dialog .ss-cal-day.today { text-decoration: underline; text-underline-offset: 4px; }
 dialog.ss-date-dialog#ss-date-dialog .ss-cal-day.in-range { background: #ffffff33; }
 dialog.ss-date-dialog#ss-date-dialog .ss-cal-day.selected { background: var(--ss-search-dark); color: #fff; }
@@ -198,6 +202,7 @@ dialog.ss-date-dialog#ss-date-dialog .ss-apply-btn:disabled { opacity: .5; curso
   .ss-design.ss-search-block .ss-search { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
+  .ss-design.ss-search-block .ss-search-date { align-items: flex-start; text-align: left; }
   .ss-design.ss-search-block .ss-search { gap: 10px; padding: 10px; }
   .ss-design.ss-search-block .ss-search-date,
   .ss-design.ss-search-block .ss-search-guests { padding: 14px 30px 14px 12px; }
