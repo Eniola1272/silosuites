@@ -2,7 +2,7 @@
 Contributors: homlay
 Requires at least: 6.8
 Requires PHP: 7.4
-Stable tag: 0.5.7
+Stable tag: 0.5.8
 License: GPLv2 or later
 
 Server-side Hostaway live availability search, property mapping and quote calculation.
@@ -29,6 +29,9 @@ Only an administrator with a valid REST session nonce can start, inspect, cancel
 Deactivate to stop the checkout and diagnostics. When guest testing is enabled, a one-minute reconciliation job is registered. Deactivation clears the plugin's recurring/single reconciliation hooks and preserves private order/settings records for investigation. Do not delete unresolved orders, night locks or server token caches as an attempted recovery. Define a retention/export/deletion procedure before production use; completed test orders are not automatically deleted.
 
 == Changelog ==
+= 0.5.8 =
+Label checkout price components with their exact Hostaway fee-catalogue titles, matched by listingFeeSettingId. Apply the same labels to payment and receipt summaries, including existing test orders with a saved catalogue. Preserve all provider finance fields, amounts, quantities and totals.
+
 = 0.5.7 =
 Route the existing native homepage search to the configured results page with dates/guests. Do not inject a second search bar below it. No provider/payment changes.
 

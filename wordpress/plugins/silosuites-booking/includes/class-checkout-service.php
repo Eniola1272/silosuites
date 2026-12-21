@@ -25,7 +25,23 @@ final class Checkout_Service {
         if(is_wp_error($q))return $q;
         if($q['currency']!=='USD')return new \WP_Error('ssb_currency','This team payment test supports the configured USD account only.');
         foreach($extras as $extra){$found=false;foreach($q['finance_components'] as $line)if(($line['listingFeeSettingId']??null)===$extra['listingFeeSettingId']&&!$line['isDeleted']&&$line['isIncludedInTotalPrice']&&(!$line['isQuantitySelectable']||($line['quantity']??null)===$extra['quantity']))$found=true;if(!$found)return new \WP_Error('ssb_extra_missing','The provider did not include a selected extra in the stay total.');}
-        return ['quote'=>$q,'fees'=>$fees,'selected'=>$selected,'listing'=>$p];
+        return ['quote'=>$this->label_fee_components($q,$fees),'fees'=>$fees,'selected'=>$selected,'listing'=>$p];
+    }
+    /** Both arrays retain the same calculator row order. Change display titles only. */
+    private function label_fee_components($quote,$fees){
+        $catalog=[];
+        foreach($fees as $fee)if(is_array($fee)&&isset($fee['id'],$fee['title'])&&is_string($fee['title'])&&trim($fee['title'])!=='')$catalog[(string)$fee['id']]=$fee;
+        foreach($quote['components'] as $index=>$component){
+            $title_key=strtolower(preg_replace('/[\s_-]+/u','',$component['title']));
+            if(!in_array($title_key,['otherfee','otherfees'],true))continue;
+            $line=$quote['finance_components'][$index]??null;
+            if(!is_array($line)||($line['type']??'')!=='fee'||!isset($line['listingFeeSettingId']))continue;
+            $fee=$catalog[(string)$line['listingFeeSettingId']]??null;
+            // Never guess an extra from its amount or the shared otherFees name.
+            if(!$fee||($fee['name']??null)!==($line['name']??null)||sanitize_key($line['name'])!==$component['name']||sanitize_key($line['type'])!==$component['type']||(float)$line['total']!==(float)$component['total'])continue;
+            $quote['components'][$index]['title']=sanitize_text_field($fee['title']);
+        }
+        return $quote;
     }
     private function guest($data){
         if(!is_array($data))return new \WP_Error('ssb_guest','Enter the tester contact information.');
@@ -138,7 +154,7 @@ final class Checkout_Service {
     private function view($row,$pi=null){
         $data=['mode'=>'test','state'=>$row['status'],'order_reference'=>$row['id'],'selection'=>$row['selection'],'amount_minor'=>$row['amount_minor'],'currency'=>'USD','payment_status'=>$row['payment_status']??'requires_payment_method','reservation_id'=>$row['reservation_id'],'real_reservation'=>(bool)$row['reservation_id'],'live_money_paid'=>false,'message'=>$row['message']??'Team test only. This will temporarily reserve real dates in Hostaway after test payment authorization.'];
         $private=Checkout_Store::open($row['private']);if(is_wp_error($private))return $private;
-        $data['quote']=$private['priced']['quote'];unset($data['quote']['finance_components']);
+        $data['quote']=$this->label_fee_components($private['priced']['quote'],$private['priced']['fees']??[]);unset($data['quote']['finance_components']);
         if(is_array($pi)&&!$row['reservation_attempted']&&in_array($pi['status'],['requires_payment_method','requires_confirmation','requires_action'],true)){
             $secret=$pi['client_secret']??'';if(!is_string($secret)||strpos($secret,$row['stripe_id'].'_secret_')!==0||!preg_match('/^pi_[A-Za-z0-9]+_secret_[A-Za-z0-9]+$/D',$secret))return new \WP_Error('ssb_payment_form','Stripe test form could not be verified.');
             $data['client_secret']=$secret;$data['publishable_key']=$this->stripe->public_key();
